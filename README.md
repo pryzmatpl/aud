@@ -138,7 +138,7 @@ counts from that file and fails if this table disagrees with them.
 | `G-R1-SEC` | security | **INCONCLUSIVE** | no threat model, unintended-functionality analysis, side-channel or key-handling evidence | — |
 | `G-R1-MFG` | manufacturability | **INCONCLUSIVE** | local DRC subset passes; PDK DRC/LVS/antenna/fill/seal/package rules and P&R are not run | `drc-report.json`, `layout.gds` |
 | `G-R1-YIELD` | manufacturability | **INCONCLUSIVE** | no yield model or accepted-risk record | — |
-| `G-R1-PKG` | manufacturability | **INCONCLUSIVE** | LEF floorplan present; the DEF is not shipped; no package/assembly/test-access evidence | `gds/photonip_aud16.lef`, `spec/floorplan.json` |
+| `G-R1-PKG` | manufacturability | **INCONCLUSIVE** | LEF/DEF floorplan present; no package/assembly/test-access evidence | `lef/photonip_aud16.lef`, `def/photonip_aud16.def` |
 | `G-R1-BIND` | traceability | **INCONCLUSIVE** | design/PDK binding present; manufacturing binding (PDK version/digest, fab rules, mask set, package options) is absent | `device.json`, `manifest.json` |
 | `G-R1-PROV` | traceability | **INCONCLUSIVE** | no pinned toolchain, tool versions, build digests or transform chain | `manifest.json`, `ip-manifest.json` |
 | `G-R1-REPRO` | traceability | **INCONCLUSIVE** | manifest digests verify; no independent toolchain replay | `manifest.json` |
@@ -248,7 +248,7 @@ aud-release/
 ├── flow/                     the hardening plan, the partition plan, the OpenLane configs
 │   └── scripts/              the generated flow — the .py and .tcl that make the die
 ├── tb/                       the testbenches, the program and the deterministic vectors
-├── gds/                      the floorplan GDS, the LEF/DEF, and the LEGACY routed die (gzipped)
+├── gds/                      the floorplan GDS (gzipped), the LEF, and the LEGACY routed die (gzipped)
 ├── reports/                  the small evidence files — the gate ledger, the decks, the bench
 └── spec/                     the device spec, the wiring, the floorplan, the IP manifest
 ```

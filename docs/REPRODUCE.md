@@ -120,7 +120,7 @@ Both print the exact command and exit **2** when the simulator is absent.
 
 ```bash
 make rtl-sim   # iverilog -g2012 -o sim.vvp rtl/picorv32.v tb/tb_rv32imc_core.sv && vvp sim.vvp
-make bench     # iverilog -g2012 -o tb rtl/photonip_aud16_axi_if.sv … tb/tb_photonip_aud16.sv && vvp tb
+make bench     # iverilog -g2012 -o tb.vvp rtl/photonip_aud16_axi_if.sv … tb/tb_photonip_aud16.sv && vvp tb.vvp
 ```
 
 ## 5 · The flow

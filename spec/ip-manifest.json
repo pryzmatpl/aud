@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "photonip.ip-manifest/v1",
+  "deviceId": "photonip.aud16",
+  "generatedAt": "deterministic",
+  "core": {
+    "module": "rv32imc_core",
+    "isa": "RV32IMC",
+    "abi": "ilp32",
+    "bus": "AXI4-Lite",
+    "debug": "RISC-V Debug 0.13 abstract-command subset",
+    "source": "vendored(picorv32)",
+    "pinned": true,
+    "licence": "ISC",
+    "path": "rtl/picorv32.v",
+    "note": "CORRECTED for this release. The run's own copy of this manifest left the core unpinned: \"source\": \"external-open-source\", \"pinned\": false, and a licence reading \"choose a permissively licensed core and record it here\". That was true of the RUN, at run time, before a core had been selected. This repository SHIPS the core: PicoRV32, ISC (Claire Xenia Wolf), vendored at rtl/picorv32.v, with its licence at rtl/PICORV32-LICENSE and its SHA-256 bound in MANIFEST.json (0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622). The wrapper contract is in rtl/photonip_aud16_rv32imc_wrapper.sv."
+  },
+  "memories": [
+    {
+      "id": "sram",
+      "kind": "SRAM",
+      "bytes": 65536,
+      "ports": 2,
+      "note": "Port A is AXI4-Lite; port B is the NPU tile port."
+    },
+    {
+      "id": "rom",
+      "kind": "ROM",
+      "bytes": 32768,
+      "ports": 1,
+      "note": "Mask ROM; generated as a behavioral AXI memory model."
+    }
+  ],
+  "pdk": {
+    "id": "ihp-sg13g2",
+    "nodeNm": 130,
+    "note": "IHP SG13G2 open PDK. PDK files are not redistributed here."
+  },
+  "licenses": {
+    "generatedRtl": "Apache-2.0",
+    "core": "ISC",
+    "memories": "memory-compiler dependent"
+  }
+}

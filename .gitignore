@@ -5,9 +5,37 @@
 sim.vvp
 sim.log
 simulation.vvp
-# The compiled NPU bench binary the Makefile writes at the repository root.
-# The testbench SOURCES under tb/ are PUBLISHED (CI compiles
-# tb/tb_photonip_aud16.sv and tb/tb_rv32imc_core.sv) and are listed in
-# MANIFEST.json, so the directory must not be ignored.
+# The compiled NPU bench binary the Makefile writes at the repository
+# root. The testbench SOURCES under tb/ are PUBLISHED (CI compiles
+# tb/tb_photonip_aud16.sv and tb/tb_rv32imc_core.sv) and are listed
+# in MANIFEST.json, so the directory must not be ignored.
 /tb
 !/tb/
+
+# The flow's working directory. The routed GDS and the DEF are large and are
+# reproduced by running the flow, not shipped. The tree publishes the
+# LEGACY routed die under gds/ as a compressed, digest-bound artefact; the
+# die this design produces is not in the repository at all.
+harden/netlist/
+harden/pnr/
+harden/gds/
+harden/reports/
+harden/partitions/
+harden/tapeout/
+harden/gpu/
+harden/physical-die.tcl
+harden/die-overrides.tcl
+harden/__pycache__/
+
+# The PDK is downloaded and indexed by commit. It is NEVER redistributed.
+.pdk-cache/
+pdk/
+*.pdk
+.volare/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

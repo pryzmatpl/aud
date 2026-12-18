@@ -135,13 +135,13 @@ make bench
 which is:
 
 ```bash
-iverilog -g2012 -o tb \
+iverilog -g2012 -o tb.vvp \
   rtl/photonip_aud16_axi_if.sv \
   rtl/photonip_aud16_axi_memory.sv \
   rtl/photonip_aud16_npu_flat.sv \
   rtl/photonip_aud16_npu.sv \
   tb/tb_photonip_aud16.sv
-vvp tb
+vvp tb.vvp
 ```
 
 **Note that this needs Icarus Verilog, which this repository does not

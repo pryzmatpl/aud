@@ -21,7 +21,7 @@ full third-party inventory with its citations.
 | `flow/**` (the configs, the plans and the generated scripts) | Apache-2.0 | PRIZM | `LICENSE` |
 | `spec/**` | Apache-2.0 | PRIZM | `LICENSE` |
 | `reports/**` | Apache-2.0 | PRIZM | `LICENSE` |
-| `gds/photonip_aud16_floorplan.gds`, `gds/photonip_aud16.lef`, `gds/photonip_aud16.def` | Apache-2.0 | PRIZM | `LICENSE` |
+| `gds/photonip_aud16_floorplan.gds.gz`, `gds/photonip_aud16.lef` | Apache-2.0 | PRIZM | `LICENSE` |
 | `gds/photonip_aud16_legacy_routed.gds.gz` | Apache-2.0 | PRIZM | `LICENSE` |
 | `docs/**`, `README.md`, `MANIFEST.json`, `Makefile` | Apache-2.0 | PRIZM | `LICENSE` |
 | the **IHP SG13G2 PDK** | Apache-2.0 (IHP PDK Authors) | IHP GmbH | **not redistributed** — see below |
@@ -63,10 +63,13 @@ own; the container image is not redistributed here either.
 
 `spec/ip-manifest.json` is the **one** file in this repository that is
 corrected rather than copied verbatim from the run it came from. The run's
-own copy describes the core as an unpinned external choice; the tree's copy
-records what is actually shipped — PicoRV32, ISC, vendored at
-`rtl/picorv32.v`, with its digest in `MANIFEST.json`. The file explains the
-difference in its own `core.note`.
+own copy describes the core as an unpinned external choice — `"pinned":
+false`, and a licence reading *"choose a permissively licensed core and
+record it here"*. That was true of the **run**, before a core had been
+selected. This repository **ships** the core — PicoRV32, ISC, vendored at
+`rtl/picorv32.v`, with its SHA-256 bound in `MANIFEST.json` — so the tree's
+copy records what is actually shipped. The file explains the difference in
+its own `core.note`.
 
 ## How to check this
 

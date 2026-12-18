@@ -271,6 +271,39 @@ def check_manifest(root: Path, report: Report) -> dict:
     return manifest
 
 
+def _gate_table_row(text: str, gate_id: str) -> dict[str, str] | None:
+    """The rendered gate table's row for ``gate_id``, if the table has one.
+
+    The rendered row is a markdown table row:
+
+    | `G-R1-PKG` | manufacturability | **INCONCLUSIVE** | the reason | the evidence |
+
+    The reason and the evidence are the LAST TWO cells, and a cell may
+    itself contain a pipe escaped as ``\\|`` — so the split is done on the
+    unescaped pipes only. The verdict is the cell that is wrapped in
+    ``**``.
+    """
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        # Split on pipes that are not escaped.
+        cells = re.split(r"(?<!\\)\|", stripped)
+        cells = [cell.strip() for cell in cells]
+        if len(cells) < 6:
+            continue
+        # cells[0] is empty (the row starts with a pipe), cells[1] is the id.
+        identifier = cells[1].strip("` ")
+        if identifier != gate_id:
+            continue
+        verdict_cell = cells[3].strip()
+        outcome = verdict_cell.strip("*").strip()
+        reason = cells[4].replace("\\|", "|").strip()
+        evidence = cells[5].replace("\\|", "|").strip()
+        return {"outcome": outcome, "reason": reason, "evidence": evidence}
+    return None
+
+
 def check_gates(root: Path, report: Report) -> None:
     """Checks 5–8: the gate table, the release-gate figure, the die record."""
     readiness_path = root / "reports/tapeout-readiness.json"
@@ -317,6 +350,35 @@ def check_gates(root: Path, report: Report) -> None:
             report.fail(f"{name} lists every gate", name, f"{len(missing)} absent: {missing[:3]}")
         else:
             report.ok(f"{name} lists all {len(gates)} gates", name)
+
+    # The gate table's **reason text** must be the ledger's reason text.
+    #
+    # This is the check that catches a hand-edited table. Checking the gate
+    # IDS and the counts is not enough: a row can name the right gate and
+    # still carry a reason the ledger does not say — and a table that
+    # disagrees with the evidence it claims to render is exactly the drift
+    # this verifier exists to catch. (A published tree was caught doing this
+    # on `G-R1-PKG`: the table said "the DEF is not shipped" while the
+    # ledger it ships said "LEF/DEF floorplan present".)
+    for name, text in (("README.md", readme), ("docs/SIGNOFF-STATUS.md", signoff)):
+        drifted: list[str] = []
+        for gate in gates:
+            reason = gate.get("reason")
+            if not reason:
+                continue
+            row = _gate_table_row(text, gate["gate_id"])
+            if row is None:
+                continue  # already reported by the "lists every gate" check
+            if row["reason"] != reason:
+                drifted.append(f"{gate['gate_id']}: table says {row['reason']!r}, ledger says {reason!r}")
+        if drifted:
+            report.fail(
+                f"{name} states each gate's reason as the ledger does",
+                name,
+                f"{len(drifted)} row(s) drifted: {drifted[0][:120]}",
+            )
+        else:
+            report.ok(f"{name} states each gate's reason as the ledger does", name)
 
     # The standing release-gate figure.
     for name, text in (("README.md", readme), ("docs/SIGNOFF-STATUS.md", signoff)):

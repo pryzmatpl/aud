@@ -49,8 +49,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 344,
-      "sha256": "26fc7de38272d8a411310c260c3e9263cc027f7ceb64a5600dab382f7af5916e",
+      "bytes": 964,
+      "sha256": "eca072c53ba76419e26e6ea10921b052cf7baa8574dce077eda01abbce656208",
       "origin": "packages/photonip/templates/aud16-release/.gitignore",
       "role": "the build artefacts a reader regenerates"
     },
@@ -98,22 +98,22 @@
     },
     {
       "path": "docs/PROGRAMMING.md",
-      "bytes": 7453,
-      "sha256": "e2598a173c7c11a8fdff5aab70fb3d0cd0b536b577c1f7ca62dc699066797e77",
+      "bytes": 7461,
+      "sha256": "bb73e7cce1a26ff5f3cf3f30d4b1dc835d5f8219a7f089f5645154b37d2b665e",
       "origin": "packages/photonip/templates/aud16-release/docs/PROGRAMMING.md",
       "role": "the programming manual"
     },
     {
       "path": "docs/REPRODUCE.md",
-      "bytes": 10485,
-      "sha256": "2d812e8dcd81fceedef13425b6ff2e8a4766d5dc52fd49abba54c9d790a49d90",
+      "bytes": 10493,
+      "sha256": "3e563f07d5334472ae5d195262b968b5f2b26997fa6fed6a0af878dcf5467d3b",
       "origin": "packages/photonip/templates/aud16-release/docs/REPRODUCE.md",
       "role": "the toolchain, the pins and the exact commands"
     },
     {
       "path": "docs/SIGNOFF-STATUS.md",
-      "bytes": 9493,
-      "sha256": "c7c159b445f72ceb408269c59a1d7d6351cc7556d5fd7c59133683e596a40519",
+      "bytes": 9476,
+      "sha256": "24fa0dd30e6b2db96f96250df043e47974f0792e492b73a00335b8a75dabb6fb",
       "origin": "packages/photonip/templates/aud16-release/docs/SIGNOFF-STATUS.md",
       "role": "every gate, its own verdict, its evidence path"
     },
@@ -150,112 +150,112 @@
       "bytes": 7335,
       "sha256": "76b24e693639cd3bcdcd551ffb69dd39269ab55a91b74d40557b60bffc83325c",
       "origin": "runs/aud16-release/harden/partition-plan.json",
-      "role": "the 2 \u00d7 3 partition grid (6 partitions, 56 boundary crossings)"
+      "role": "the 2 × 3 partition grid (6 partitions, 56 boundary crossings)"
     },
     {
       "path": "flow/scripts/assemble-netlist.py",
       "bytes": 13664,
       "sha256": "259519a61f4f6699493973abdacced6189de07fd35e968713a32debeb3c285df",
       "origin": "runs/aud16-release/harden/assemble-netlist.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/assemble.py",
       "bytes": 7094,
       "sha256": "c0ad2f4d4c37124c0fe77b5cec909f6b36db746d4457f54565bbcd44e03d20c2",
       "origin": "runs/aud16-release/harden/assemble.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/budget.py",
       "bytes": 17734,
       "sha256": "4a5682bb09369d2f24e64c4e0851e0649672ed283be9e98ca0fdec8be3d56cc1",
       "origin": "runs/aud16-release/harden/budget.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/cell-owners.py",
       "bytes": 10755,
       "sha256": "8f72c4edba0d74d5fe077c152d980df60dc38f1e3738faa08960186a3b8a0f9b",
       "origin": "runs/aud16-release/harden/cell-owners.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/cut_names.py",
       "bytes": 2034,
       "sha256": "c0aca13410a815793c257823ec0c2085600fbaa348b1f9150820317d97ff3cff",
       "origin": "runs/aud16-release/harden/cut_names.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/cut-blocks.py",
       "bytes": 31212,
       "sha256": "5d116e510faeb8d4fba91bea01f5c9d158497fa0c64455717f35fcfa267228ef",
       "origin": "runs/aud16-release/harden/cut-blocks.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/def2gds.py",
       "bytes": 20444,
       "sha256": "695d6bc55fd04ae63e1e94f65b6fe69771f1c1c2ec7d3493c0a5d1f2f5ad13b5",
       "origin": "runs/aud16-release/harden/def2gds.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/detail.tcl",
       "bytes": 2015,
       "sha256": "8d7625f8eb7d279b9535af6570c4766fd8d6fc7810c4c1555954f77ecc361db2",
       "origin": "runs/aud16-release/harden/detail.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/finish.tcl",
       "bytes": 793,
       "sha256": "d83c5fdcda2d11a3e3dfff9117cb0c64e3af79014035a01b1c94f3a6a2593716",
       "origin": "runs/aud16-release/harden/finish.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/fix_tie_nets.py",
       "bytes": 921,
       "sha256": "570d75283f611928103b27f153c4b11113f456f661b8cd01b92e10147da81bdf",
       "origin": "runs/aud16-release/harden/fix_tie_nets.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/fix-netlist.py",
       "bytes": 2901,
       "sha256": "50239647ca2dcc0f10bcdb45e3f7f17f0eb879870456ff74628e516a265f6c64",
       "origin": "runs/aud16-release/harden/fix-netlist.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/ir-em-report.py",
       "bytes": 36919,
       "sha256": "02e1a7782cb1c72f936901cb84415276ce54c37e0ec06c2c91cf1a41accc6bb2",
       "origin": "runs/aud16-release/harden/ir-em-report.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/ir-em.tcl",
       "bytes": 14424,
       "sha256": "f2b9cff4ecd66f11a7010396c3ba512b558ea89d968aba251534fd561c1caf0c",
       "origin": "runs/aud16-release/harden/ir-em.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/measure_area.py",
       "bytes": 6396,
       "sha256": "b9f7c9532d9aba9ae4d39de2c40752f04ba57974c7d9152bb59ca0efe0987616",
       "origin": "runs/aud16-release/harden/measure_area.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/padframe.py",
       "bytes": 66055,
       "sha256": "207946e719a9da3349ea517de9d512fe6c85dcefaa1434a574484a6e98d21829",
       "origin": "runs/aud16-release/harden/padframe.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/partitions/partition-p0_0.detail.tcl",
@@ -402,42 +402,42 @@
       "bytes": 16007,
       "sha256": "8e016a51fb688f54ed7e0593594ed0e96ff00880904acf116c5e6d2e151acbb3",
       "origin": "runs/aud16-release/harden/pdn_pad_bands.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/pdn.tcl",
       "bytes": 33099,
       "sha256": "e6bcb36979bdcf29ddb3a9359cc7537e8bf2473416f411e820650048b48f953e",
       "origin": "runs/aud16-release/harden/pdn.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/place.tcl",
       "bytes": 12772,
       "sha256": "40e7a977725fa9d0e64f8e8e4a9640aebdd6e26da525bb0ea057039e230e2550",
       "origin": "runs/aud16-release/harden/place.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/reclassify_nets.py",
       "bytes": 899,
       "sha256": "a30c4bed437375bbf59dd0d85cbc7c7d43a750f16be70d7dde2cf76cf42d6152",
       "origin": "runs/aud16-release/harden/reclassify_nets.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/report.py",
       "bytes": 11615,
       "sha256": "e979932f127fe0250bc8a391085494defebf35a41a6816ccf8e8d3d84555e31e",
       "origin": "runs/aud16-release/harden/report.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/route.tcl",
       "bytes": 276,
       "sha256": "f259e571c8ba7c5f91cf5a1987175e097b72f2a670c5dac28757b449ed8d5294",
       "origin": "runs/aud16-release/harden/route.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/run.sh",
@@ -451,21 +451,21 @@
       "bytes": 3362,
       "sha256": "1c96362768c261db3666cc409c69ac86cd7f5283a741329dbd5bce0b043dd8fe",
       "origin": "runs/aud16-release/harden/scan-shell-vars.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/signoff_sta.tcl",
       "bytes": 2204,
       "sha256": "0bb3cb912ef113fce790d735c4a2b39bdacba9acb39a204121300915fc95cf9f",
       "origin": "runs/aud16-release/harden/signoff_sta.tcl",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/split-netlist.py",
       "bytes": 26911,
       "sha256": "7ebf4cbe37c9873c339010a72a1c0942bdf5cf73ca8b9217bfaf7b8b07538d3a",
       "origin": "runs/aud16-release/harden/split-netlist.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/synth.sh",
@@ -479,35 +479,35 @@
       "bytes": 4234,
       "sha256": "83871d4bee9438afffd26833c43bcbf2991ea653e0cfc250154cc856007f3af9",
       "origin": "runs/aud16-release/harden/verify_toolchain.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "flow/scripts/write-stitch-manifest.py",
       "bytes": 4468,
       "sha256": "733b36cdac931459cc2c8b539b148957d806180e20ed020f0271ccc45bb19c9b",
       "origin": "runs/aud16-release/harden/write-stitch-manifest.py",
-      "role": "a generated hardening script \u2014 the flow itself"
+      "role": "a generated hardening script — the flow itself"
     },
     {
       "path": "gds/photonip_aud16_floorplan.gds.gz",
       "bytes": 2385,
       "sha256": "406c93050d4f79a431f3411b8f5fbb8b8b1fc08b5b631119151587535a150ce6",
       "origin": "runs/aud16-release/gds/photonip_aud16.gds",
-      "role": "the device pipeline's FLOORPLAN render: 2836 \u00d7 2836 \u00b5m, NOT placed-and-routed"
+      "role": "the device pipeline's FLOORPLAN render: 2836 × 2836 µm, NOT placed-and-routed"
     },
     {
       "path": "gds/photonip_aud16_legacy_routed.gds.gz",
       "bytes": 17160049,
       "sha256": "d5a944343e0743c28e2c037d20e7976a461acc9b4f1de8af1238246eedb122e3",
       "origin": "runs/geehy-motor-portfolio/aud16/harden/gds/top_routed.gds",
-      "role": "the LEGACY routed die, gzipped \u2014 see gds/README.md for what it implements"
+      "role": "the LEGACY routed die, gzipped — see gds/README.md for what it implements"
     },
     {
       "path": "gds/photonip_aud16.lef",
       "bytes": 6863,
       "sha256": "60fbc3531ec0ee06f395fbdd30151855b5fccb92daa6be787f791e7045dc81c4",
       "origin": "runs/aud16-release/lef/photonip_aud16.lef",
-      "role": "the design abstract: 42 pins, 4000 \u00d7 2840 \u00b5m"
+      "role": "the design abstract: 42 pins, 4000 × 2840 µm"
     },
     {
       "path": "gds/README.md",
@@ -525,8 +525,8 @@
     },
     {
       "path": "LICENSES.md",
-      "bytes": 3653,
-      "sha256": "bc5a2227a085f05041de4dc74d60fced9cf24150cad3864114b3951081057836",
+      "bytes": 3846,
+      "sha256": "4be9a65baec499fc2ce9e0c5974a0deae7f533d08c2fb87a4795d8cf83cd654a",
       "origin": "packages/photonip/templates/aud16-release/LICENSES.md",
       "role": "the licence scope table"
     },
@@ -546,8 +546,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17904,
-      "sha256": "7484f21081de51bf43c79c3b71b3b1d9630d0e9e582757e9d43d934a6db0faf0",
+      "bytes": 17893,
+      "sha256": "201d657e0336869c2557770e87dcade3092de2f47f68f6a563e72c5c85914968",
       "origin": "packages/photonip/templates/aud16-release/README.md",
       "role": "what the chip is, the honest gate table, and the boundaries"
     },
@@ -570,7 +570,7 @@
       "bytes": 4310,
       "sha256": "68a072ee938f8870f955d0a9a0a2cd8e8ac52e3ad82a2eaffef6c91bdbd67f52",
       "origin": "runs/aud16-release/harden/tapeout/decks-floorplan.json",
-      "role": "the SG13G2 decks over the FLOORPLAN \u2014 signoff:false, not a die verdict"
+      "role": "the SG13G2 decks over the FLOORPLAN — signoff:false, not a die verdict"
     },
     {
       "path": "reports/decks/antenna-floorplan.lyrdb",
@@ -605,7 +605,7 @@
       "bytes": 18249,
       "sha256": "2b660c4bfb8a6c3bf932d5354bf8d3179dce0fea22e9c167df4c16a560439c58",
       "origin": "runs/aud16-release/harden/tapeout/density-floorplan.json",
-      "role": "the density measurement on the FLOORPLAN \u2014 signoff:false"
+      "role": "the density measurement on the FLOORPLAN — signoff:false"
     },
     {
       "path": "reports/density-report.json",
@@ -619,7 +619,7 @@
       "bytes": 1211,
       "sha256": "08da0d736be041b60cb94fc280aadaaae8ba4f29752251aaf0ffe924c2ff3b67",
       "origin": "runs/aud16-release/drc-report.json",
-      "role": "the LOCAL DRC subset (4 rule families) \u2014 NOT a foundry DRC signoff"
+      "role": "the LOCAL DRC subset (4 rule families) — NOT a foundry DRC signoff"
     },
     {
       "path": "reports/gates.json",
@@ -633,7 +633,7 @@
       "bytes": 3741,
       "sha256": "346222ec62e4ac9bfcb0583f5f34a62f827a6b49fb8ae6ce0085c6ce339d7427",
       "origin": "runs/aud16-release/harden/tapeout/gates.md",
-      "role": "the A\u2013E foundry gate ledger \u2014 NOT READY, 18 blockers, 0 waivers"
+      "role": "the A–E foundry gate ledger — NOT READY, 18 blockers, 0 waivers"
     },
     {
       "path": "reports/interface-freeze.json",
@@ -675,7 +675,7 @@
       "bytes": 1021,
       "sha256": "f9c9bf902b3629abc45c32d3de1a6d6fa850b8733dae5d0fd29eb7bc8ec24ce0",
       "origin": "runs/aud16-release/simulation.json",
-      "role": "the ISS cycle/GOPS estimate \u2014 MODELLED, not measured"
+      "role": "the ISS cycle/GOPS estimate — MODELLED, not measured"
     },
     {
       "path": "reports/tapeout-readiness.json",
@@ -955,7 +955,7 @@
       "bytes": 777,
       "sha256": "041ebc727233e5bf096dd41260cbb81014d3d29ca007a15f3b1807d4e9ff288e",
       "origin": "runs/aud16-release/harden/rtl/PICORV32-LICENSE",
-      "role": "PicoRV32's ISC licence \u2014 it travels beside the core"
+      "role": "PicoRV32's ISC licence — it travels beside the core"
     },
     {
       "path": "rtl/picorv32.v",
@@ -980,8 +980,8 @@
     },
     {
       "path": "scripts/aud16-release-verify.py",
-      "bytes": 21359,
-      "sha256": "92e320d93282eeace82c398532e61de400260a97a03da276c610775ccc36b692",
+      "bytes": 24115,
+      "sha256": "edd48369f21c5cdbaa393c2c8808e854394417bf9f142a98f887c29b30141d72",
       "origin": "packages/photonip/scripts/aud16-release-verify.py",
       "role": "the verifier: re-derives every published claim from the shipped evidence"
     },
@@ -1005,6 +1005,13 @@
       "sha256": "4e04bbd6ce7bb353ce5b2d38f2d073455d8699f037d56056ee60b5ad58d3a62a",
       "origin": "runs/aud16-release/floorplan.json",
       "role": "the floorplan: die, core, block placements, power grid"
+    },
+    {
+      "path": "spec/ip-manifest.json",
+      "bytes": 1610,
+      "sha256": "4cce9f0d76c7707ef166e937904c2aa97c8e12ea1e12c433ba8a3c8f52b98122",
+      "origin": "runs/aud16-release/ip-manifest.json (CORRECTED — see the file's core.note)",
+      "role": "the IP manifest, CORRECTED: the core is vendored PicoRV32 (ISC) and pinned, not an unpinned external choice"
     },
     {
       "path": "spec/preflight.json",
