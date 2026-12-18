@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "photonip.gates/v1",
+  "run": "/home/node/.jaisiu/workspace/jaisiu/runs/aud16-release",
+  "generatedAt": "2026-12-18T19:56:24.754Z",
+  "gates": [
+    {
+      "id": "A",
+      "title": "Hierarchy freeze",
+      "status": "fail",
+      "checks": [
+        {
+          "id": "A.gds",
+          "title": "Streamed GDS present",
+          "status": "pass",
+          "detail": "gds/photonip_aud16.gds · 1 cells · photonip_aud16"
+        },
+        {
+          "id": "A.lef",
+          "title": "LEF abstract present",
+          "status": "pass",
+          "detail": "lef/photonip_aud16.lef · photonip_aud16 · 4000 × 2840 µm · 42 pin(s)"
+        },
+        {
+          "id": "A.size",
+          "title": "Abstract size matches the hardened die",
+          "status": "fail",
+          "detail": "LEF 4000 × 2840 µm; GDS 2836.000 × 2836.000 µm — the abstract and the die describe different sizes, so re-floorplan"
+        },
+        {
+          "id": "A.pins",
+          "title": "Abstract exposes the block interface",
+          "status": "pass",
+          "detail": "42 LEF pin(s)"
+        },
+        {
+          "id": "A.preflight",
+          "title": "Run started from a decidable request",
+          "status": "pass",
+          "detail": "resolved `photonip.aud16.lp` on `ihp-sg13g2`; ceiling `audited`"
+        },
+        {
+          "id": "A.netlist",
+          "title": "Hardened netlist present",
+          "status": "fail",
+          "detail": "no top_netlist.v or top_detail.v"
+        },
+        {
+          "id": "A.rtl-sim",
+          "title": "RTL functional simulation",
+          "status": "not_run",
+          "detail": "not run: no rtl-sim-report.json; run `photonip rtl-sim --out <run>`"
+        },
+        {
+          "id": "A.cocotb",
+          "title": "Cocotb block simulation",
+          "status": "not_run",
+          "detail": "no cocotb-report.json; run `photonip rtl-sim --cocotb`"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Density-aware routing and fill",
+      "status": "not_run",
+      "checks": [
+        {
+          "id": "B.density",
+          "title": "Local/global density measured",
+          "status": "not_run",
+          "detail": "no harden/tapeout/density.json"
+        },
+        {
+          "id": "B.precheck",
+          "title": "Fill-aware precheck clean",
+          "status": "not_run",
+          "detail": "the official precheck has no completion line (still running or aborted); partial empty tables are not a pass"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Antenna and via integrity",
+      "status": "not_run",
+      "checks": [
+        {
+          "id": "C.log",
+          "title": "Antenna/via log present",
+          "status": "not_run",
+          "detail": "no harden/tapeout/antenna-via-log.json entries"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Foundry signoff authority",
+      "status": "not_run",
+      "checks": [
+        {
+          "id": "D.drc",
+          "title": "Official DRC deck",
+          "status": "not_run",
+          "detail": "no drc RDB"
+        },
+        {
+          "id": "D.antenna",
+          "title": "Official antenna deck",
+          "status": "not_run",
+          "detail": "no antenna RDB"
+        },
+        {
+          "id": "D.density",
+          "title": "Official density deck",
+          "status": "not_run",
+          "detail": "no official density RDB"
+        },
+        {
+          "id": "D.erc",
+          "title": "Electrical rule checks (well and latch-up tables)",
+          "status": "not_run",
+          "detail": "no well/latch-up table in the DRC deck log; the PDK has no separate ERC deck"
+        },
+        {
+          "id": "D.lvs",
+          "title": "LVS against schematic netlist",
+          "status": "not_run",
+          "detail": "no lvs run; run photonip signoff decks --run <dir> --decks lvs"
+        },
+        {
+          "id": "D.sim.gate-level",
+          "title": "Post-synthesis gate-level simulation",
+          "status": "not_run",
+          "detail": "not run: no gate-level.json; run `photonip signoff simulations --run <dir> --execute` (required by digital block(s): cpu, npu, sram, rom, pqc, link, interconnect, plic, timer, watchdog, clock, debug, gpio, uart, spi, i2c, i2s, dsp, dac, adc)"
+        },
+        {
+          "id": "D.sim.post-layout",
+          "title": "Post-layout simulation",
+          "status": "not_run",
+          "detail": "not run: no post-layout.json; a routed netlist plus SDF simulation has not been run (required by digital block(s): cpu, npu, sram, rom, pqc, link, interconnect, plic, timer, watchdog, clock, debug, gpio, uart, spi, i2c, i2s, dsp, dac, adc)"
+        },
+        {
+          "id": "D.sim.power-ir",
+          "title": "IR/EM integrity",
+          "status": "not_run",
+          "detail": "not run: no harden/reports/ir-em-evidence.json; run the irem stage (required by digital block(s): cpu, npu, sram, rom, pqc, link, interconnect, plic, timer, watchdog, clock, debug, gpio, uart, spi, i2c, i2s, dsp, dac, adc)"
+        },
+        {
+          "id": "D.sim.corners",
+          "title": "Multi-corner timing/power",
+          "status": "not_run",
+          "detail": "not run: no harden/reports directory (required by digital block(s): cpu, npu, sram, rom, pqc, link, interconnect, plic, timer, watchdog, clock, debug, gpio, uart, spi, i2c, i2s, dsp, dac, adc)"
+        },
+        {
+          "id": "D.streamback",
+          "title": "GDS streams back in clean and on grid",
+          "status": "not_run",
+          "detail": "no harden/tapeout/stream-check.json; run `photonip signoff stream-check --run <dir>`"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Tapeout package closure",
+      "status": "fail",
+      "checks": [
+        {
+          "id": "E.package",
+          "title": "Tapeout package manifest",
+          "status": "fail",
+          "detail": "no harden/tapeout/package.json"
+        }
+      ]
+    }
+  ],
+  "freeze": {
+    "schemaVersion": "photonip.interface-freeze/v1",
+    "blocks": [
+      {
+        "id": "aud16-release",
+        "lef": "lef/photonip_aud16.lef",
+        "lefSha256": "60fbc3531ec0ee06f395fbdd30151855b5fccb92daa6be787f791e7045dc81c4",
+        "lefWidthUm": 4000,
+        "lefHeightUm": 2840,
+        "pins": [
+          "adc_in_n",
+          "adc_in_p",
+          "clk",
+          "dac_out_n",
+          "dac_out_p",
+          "gpio_0",
+          "gpio_1",
+          "gpio_2",
+          "gpio_3",
+          "gpio_4",
+          "gpio_5",
+          "gpio_6",
+          "gpio_7",
+          "i2c_scl",
+          "i2c_sda",
+          "i2s_bclk",
+          "i2s_din",
+          "i2s_dout",
+          "i2s_lrck",
+          "jtag_tck",
+          "jtag_tdi",
+          "jtag_tdo",
+          "jtag_tms",
+          "jtag_trst_n",
+          "link_rx_n",
+          "link_rx_p",
+          "link_tx_n",
+          "link_tx_p",
+          "rst_n",
+          "rtc_clk",
+          "spi_cs_n",
+          "spi_miso",
+          "spi_mosi",
+          "spi_sck",
+          "uart_rx",
+          "uart_tx",
+          "vdd_aon",
+          "vdd_core",
+          "vdd_io",
+          "vss_aon",
+          "vss_core",
+          "vss_io"
+        ],
+        "gds": "gds/photonip_aud16.gds",
+        "gdsSha256": "f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+        "dieWidthUm": 2836,
+        "dieHeightUm": 2836,
+        "status": "unhardened"
+      }
+    ]
+  },
+  "simulations": {
+    "rtl": {
+      "status": "not_run",
+      "notes": "no rtl-sim-report.json; run `photonip rtl-sim --out <run>`"
+    },
+    "behavioral": {
+      "status": "pass",
+      "report": "bench-report.json",
+      "notes": "Functional ISS + behavioural NPU, not RTL or gate-level simulation. 4 vector(s), 0 failed.",
+      "evidence": {
+        "instructions": 2016,
+        "cycles": 2989,
+        "ipc": 0.6744730679156908,
+        "vectors": 4,
+        "failed": 0
+      }
+    },
+    "gate-level": {
+      "status": "not_run",
+      "notes": "no gate-level.json; run `photonip signoff simulations --run <dir> --execute`"
+    },
+    "post-layout": {
+      "status": "not_run",
+      "notes": "no post-layout.json; a routed netlist plus SDF simulation has not been run"
+    },
+    "power-ir": {
+      "status": "not_run",
+      "notes": "no harden/reports/ir-em-evidence.json; run the irem stage"
+    },
+    "corners": {
+      "status": "not_run",
+      "notes": "no harden/reports directory"
+    },
+    "photonic-em": {
+      "status": "not_run",
+      "notes": "no solver-result.json; the analytic model is not an EM/FDTD result"
+    },
+    "antenna-via": {
+      "status": "not_run",
+      "notes": "no antenna-via-log.json entries"
+    },
+    "analog": {
+      "status": "not_run",
+      "report": "bench-report.json",
+      "notes": "bench-report.json records a \"16×16×16 matrix multiplication with ReLU activation, four seeds\" workload, which is not the analogue comparison"
+    },
+    "wavefront": {
+      "status": "not_run",
+      "notes": "no ao-result.json; run `photonip ao --out <run>`"
+    },
+    "analog-spec-c": {
+      "status": "not_run",
+      "report": "bench-report.json",
+      "notes": "SPEC-C proof gate: 0/5 check(s) pass; 5 not run. The analogue plane's variation realisation is bound to device identity, not to array position — a MODEL property, not a silicon measurement.",
+      "evidence": {
+        "checks": [
+          {
+            "id": "S-C1",
+            "title": "SPEC-C identity binding",
+            "status": "not_run",
+            "tier": "absent",
+            "source": "bench-report.json#/variationIdentity",
+            "reason": "the run predates SPEC-C: bench-report.json carries no variationIdentity field",
+            "clauses": [
+              "SPEC-C-1"
+            ]
+          },
+          {
+            "id": "S-C2",
+            "title": "SPEC-C reorder invariance",
+            "status": "not_run",
+            "tier": "absent",
+            "source": "bench-report.json#/variationIdentity",
+            "reason": "the run predates SPEC-C: bench-report.json carries no variationIdentity field",
+            "clauses": [
+              "SPEC-C-4"
+            ]
+          },
+          {
+            "id": "S-C3",
+            "title": "SPEC-C reproducibility",
+            "status": "not_run",
+            "tier": "absent",
+            "source": "bench-report.json#/variationIdentity",
+            "reason": "the run predates SPEC-C: bench-report.json carries no variationIdentity field",
+            "clauses": [
+              "SPEC-C-3"
+            ]
+          },
+          {
+            "id": "S-C4",
+            "title": "SPEC-C digest binding",
+            "status": "not_run",
+            "tier": "absent",
+            "source": "bench-report.json#/variationIdentity",
+            "reason": "the run predates SPEC-C: bench-report.json carries no variationIdentity field",
+            "clauses": [
+              "SPEC-C-6"
+            ]
+          },
+          {
+            "id": "S-C5",
+            "title": "SPEC-C introduces no solver or prover dependency",
+            "status": "not_run",
+            "tier": "absent",
+            "source": "packages/photonip/src/devices/analog/variation-identity.ts + package.json",
+            "reason": "the run predates SPEC-C: bench-report.json carries no variationIdentity field",
+            "clauses": [
+              "SPEC-C-9"
+            ]
+          }
+        ],
+        "aggregate": "not_run",
+        "coverage": {
+          "covered": [
+            "the variation realisation is bound to device identity (row, column) and the run seed, not to array position",
+            "reordering the devices leaves every conductance value unchanged, bit for bit",
+            "the realisation is reproducible: the same design re-run gives the same conductances, bit for bit",
+            "the per-device marginal distribution is unchanged by the identity binding",
+            "the artefact's declared identity scheme is covered by the artefact's digest"
+          ],
+          "notCovered": [
+            "a silicon measurement of anything — every SPEC-C tier is `modelled` or `derived`, never `measured`",
+            "whether the analogue plane computes correctly — that is the bench's own error band (D.sim.analog), a model-internal check",
+            "PVT / corner / temperature / mismatch coverage — that is SPEC-D's scope (src/sim/pvt.ts)",
+            "the QEC code distances — the cited Lean theorems are a reference tier and discharge no SPEC-C clause",
+            "foundry sign-off or tape-out readiness"
+          ]
+        },
+        "notClaimed": [
+          "the realisation was drawn from the device's identity (row, column) and the run seed, not from its position in the flat array",
+          "reordering the devices changes no conductance value, bit for bit",
+          "the realisation is reproducible across runs and across processes",
+          "the per-device marginal distribution is unchanged by the identity binding",
+          "the declared identity scheme is covered by the declared digest",
+          "NO CLAIM IS MADE that the analogue plane computes correctly in silicon — the realisation is a model, and its tier is never `measured`",
+          "NO CLAIM IS MADE that a pre-SPEC-C run passes: a run whose bench-report.json carries no variationIdentity reads `not_run` on every SPEC-C row, and the SPEC-C rows demote gate D to `not_run`",
+          "NO CLAIM IS MADE that any Lean theorem discharges a SPEC-C clause — the cited theorems are a reference tier for motivation and acceptance discipline only"
+        ],
+        "references": [
+          {
+            "uri": "github.com/leochlon/full-distance-bb-lean",
+            "citedAs": "Chlon, M. and Chlon, L., Proof-Gated Agents Discover Full-Distance Quantum Error-Correction Circuits, Hassana Labs, 2026",
+            "theorem": "ExactDistance grossX.model 12 ∧ ExactDistance grossZ.model 12",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "uri": "github.com/leochlon/full-distance-bb-lean",
+            "citedAs": "Chlon, M. and Chlon, L., Proof-Gated Agents Discover Full-Distance Quantum Error-Correction Circuits, Hassana Labs, 2026",
+            "theorem": "ExactDistance RawX.model 18 ∧ ExactDistance RawZ.model 18",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ]
+      }
+    },
+    "quantum-qec": {
+      "status": "not_run",
+      "report": "quantum-qec.json",
+      "notes": "quantum-qec.json is absent; nothing writes it today (src/quantum/qec.ts (library module; no CLI verb yet) has no writer yet), so no quantum quantum-qec evidence exists — the row stays not_run and is never a pass",
+      "evidence": {
+        "quantum": true,
+        "domain": "quantum",
+        "artefact": "quantum-qec.json",
+        "schemaVersion": "photonip.quantum-qec/v1",
+        "tool": "src/quantum/qec.ts (library module; no CLI verb yet)",
+        "subResults": [],
+        "notClaimed": [
+          "that the array's full state was simulated — the array-scale statevector is not simulated, and the row reports it as absent rather than folding it into a green row",
+          "that a QEC code's circuit-level distance was established — the QEC model is the Pauli frame only: no circuit scheduling, no measurement error, no leakage, no erasure",
+          "that an open-system result is a device measurement — it is a Lindblad model",
+          "that a cited code distance was proved in this repository — a citation is an external reference tier and never a local result",
+          "that photon counting P(n) for n > 2 was computed — it is #P-hard and is not computed",
+          "that the Gaussian photonic layer is an electromagnetic simulation — it is an exact Gaussian state, not an FDTD solve",
+          "that a not_run row is a pass"
+        ],
+        "coverage": {
+          "covered": [],
+          "notCovered": [
+            "a simulation of the array's full state — the exact statevector is refused by arithmetic, and that refusal is reported as absent",
+            "a circuit-level QEC result — the QEC model is the Pauli frame only",
+            "a measurement of fabricated quantum hardware — every quantum number here is modelled or derived; nothing here is measured",
+            "a proof of any cited code distance — a third-party theorem is cited at an external-reference tier and was not proved here",
+            "a photon-counting result — P(n) for n > 2 is #P-hard and is not computed",
+            "an EM simulation of the photonic layer — it is an exact Gaussian state",
+            "any FDTD or FEM result of any kind"
+          ]
+        }
+      }
+    },
+    "quantum-statevector": {
+      "status": "not_run",
+      "report": "quantum-statevector.json",
+      "notes": "quantum-statevector.json is absent; nothing writes it today (src/quantum/statevector.ts (library module; no CLI verb yet) has no writer yet), so no quantum quantum-statevector evidence exists — the row stays not_run and is never a pass",
+      "evidence": {
+        "quantum": true,
+        "domain": "quantum",
+        "artefact": "quantum-statevector.json",
+        "schemaVersion": "photonip.quantum-statevector/v1",
+        "tool": "src/quantum/statevector.ts (library module; no CLI verb yet)",
+        "subResults": [],
+        "notClaimed": [
+          "that the array's full state was simulated — the array-scale statevector is not simulated, and the row reports it as absent rather than folding it into a green row",
+          "that a QEC code's circuit-level distance was established — the QEC model is the Pauli frame only: no circuit scheduling, no measurement error, no leakage, no erasure",
+          "that an open-system result is a device measurement — it is a Lindblad model",
+          "that a cited code distance was proved in this repository — a citation is an external reference tier and never a local result",
+          "that photon counting P(n) for n > 2 was computed — it is #P-hard and is not computed",
+          "that the Gaussian photonic layer is an electromagnetic simulation — it is an exact Gaussian state, not an FDTD solve",
+          "that a not_run row is a pass"
+        ],
+        "coverage": {
+          "covered": [],
+          "notCovered": [
+            "a simulation of the array's full state — the exact statevector is refused by arithmetic, and that refusal is reported as absent",
+            "a circuit-level QEC result — the QEC model is the Pauli frame only",
+            "a measurement of fabricated quantum hardware — every quantum number here is modelled or derived; nothing here is measured",
+            "a proof of any cited code distance — a third-party theorem is cited at an external-reference tier and was not proved here",
+            "a photon-counting result — P(n) for n > 2 is #P-hard and is not computed",
+            "an EM simulation of the photonic layer — it is an exact Gaussian state",
+            "any FDTD or FEM result of any kind"
+          ]
+        }
+      }
+    },
+    "quantum-open-system": {
+      "status": "not_run",
+      "report": "quantum-open-system.json",
+      "notes": "quantum-open-system.json is absent; nothing writes it today (src/quantum/open-system.ts (library module; no CLI verb yet) has no writer yet), so no quantum quantum-open-system evidence exists — the row stays not_run and is never a pass",
+      "evidence": {
+        "quantum": true,
+        "domain": "quantum",
+        "artefact": "quantum-open-system.json",
+        "schemaVersion": "photonip.quantum-open-system/v1",
+        "tool": "src/quantum/open-system.ts (library module; no CLI verb yet)",
+        "subResults": [],
+        "notClaimed": [
+          "that the array's full state was simulated — the array-scale statevector is not simulated, and the row reports it as absent rather than folding it into a green row",
+          "that a QEC code's circuit-level distance was established — the QEC model is the Pauli frame only: no circuit scheduling, no measurement error, no leakage, no erasure",
+          "that an open-system result is a device measurement — it is a Lindblad model",
+          "that a cited code distance was proved in this repository — a citation is an external reference tier and never a local result",
+          "that photon counting P(n) for n > 2 was computed — it is #P-hard and is not computed",
+          "that the Gaussian photonic layer is an electromagnetic simulation — it is an exact Gaussian state, not an FDTD solve",
+          "that a not_run row is a pass"
+        ],
+        "coverage": {
+          "covered": [],
+          "notCovered": [
+            "a simulation of the array's full state — the exact statevector is refused by arithmetic, and that refusal is reported as absent",
+            "a circuit-level QEC result — the QEC model is the Pauli frame only",
+            "a measurement of fabricated quantum hardware — every quantum number here is modelled or derived; nothing here is measured",
+            "a proof of any cited code distance — a third-party theorem is cited at an external-reference tier and was not proved here",
+            "a photon-counting result — P(n) for n > 2 is #P-hard and is not computed",
+            "an EM simulation of the photonic layer — it is an exact Gaussian state",
+            "any FDTD or FEM result of any kind"
+          ]
+        }
+      }
+    },
+    "quantum-array": {
+      "status": "not_run",
+      "report": "qarray.json",
+      "notes": "no qarray.json; a quantum array owes its photonic-array result — run `photonip quantum.array --out <dir>`",
+      "evidence": {
+        "quantum": true,
+        "domain": "quantum",
+        "artefact": "qarray.json",
+        "schemaVersion": "photonip.qarray/v1",
+        "tool": "photonip qarray",
+        "subResults": [],
+        "notClaimed": [
+          "that the array's full state was simulated — the array-scale statevector is not simulated, and the row reports it as absent rather than folding it into a green row",
+          "that a QEC code's circuit-level distance was established — the QEC model is the Pauli frame only: no circuit scheduling, no measurement error, no leakage, no erasure",
+          "that an open-system result is a device measurement — it is a Lindblad model",
+          "that a cited code distance was proved in this repository — a citation is an external reference tier and never a local result",
+          "that photon counting P(n) for n > 2 was computed — it is #P-hard and is not computed",
+          "that the Gaussian photonic layer is an electromagnetic simulation — it is an exact Gaussian state, not an FDTD solve",
+          "that a not_run row is a pass"
+        ],
+        "coverage": {
+          "covered": [],
+          "notCovered": [
+            "a simulation of the array's full state — the exact statevector is refused by arithmetic, and that refusal is reported as absent",
+            "a circuit-level QEC result — the QEC model is the Pauli frame only",
+            "a measurement of fabricated quantum hardware — every quantum number here is modelled or derived; nothing here is measured",
+            "a proof of any cited code distance — a third-party theorem is cited at an external-reference tier and was not proved here",
+            "a photon-counting result — P(n) for n > 2 is #P-hard and is not computed",
+            "an EM simulation of the photonic layer — it is an exact Gaussian state",
+            "any FDTD or FEM result of any kind"
+          ]
+        }
+      }
+    }
+  },
+  "ready": false,
+  "blockers": 18,
+  "waivers": [],
+  "boardGate": {
+    "applicable": false,
+    "reason": "this run declares no board — no board.json at its root, so it owes no board check. That is the absence of an obligation, not a pass.",
+    "artefact": "board.json"
+  }
+}

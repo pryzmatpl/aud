@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "photonip.tapeout-density/v1",
+  "pdk": "ihp-sg13g2",
+  "gds": "runs/aud16-release/layout.gds",
+  "topCell": "photonip_aud16",
+  "dieAreaUm2": 8042896,
+  "dieBasis": "top-cell-drawing",
+  "windowUm": 800,
+  "stepUm": 400,
+  "layers": [
+    {
+      "name": "Metal1",
+      "drawing": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "areaUm2": 1755152.703275,
+      "globalCoverage": 0.21822397097699633,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "Metal2",
+      "drawing": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "areaUm2": 322399.68902499985,
+      "globalCoverage": 0.0400850252228799,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "Metal3",
+      "drawing": {
+        "layer": 30,
+        "datatype": 0
+      },
+      "areaUm2": 1464.0000000002328,
+      "globalCoverage": 0.00018202398737969915,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "Metal4",
+      "drawing": {
+        "layer": 50,
+        "datatype": 0
+      },
+      "areaUm2": 1464.0000000004657,
+      "globalCoverage": 0.0001820239873797281,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "Metal5",
+      "drawing": {
+        "layer": 67,
+        "datatype": 0
+      },
+      "areaUm2": 1464,
+      "globalCoverage": 0.0001820239873796702,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "TopMetal1",
+      "drawing": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "areaUm2": 178560,
+      "globalCoverage": 0.02220095846073355,
+      "globalMin": 0.25,
+      "globalMax": 0.7,
+      "globalPass": false,
+      "coverageIsExact": true
+    },
+    {
+      "name": "TopMetal2",
+      "drawing": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "areaUm2": 348160.0000000001,
+      "globalCoverage": 0.04328789033203962,
+      "globalMin": 0.25,
+      "globalMax": 0.7,
+      "globalPass": false,
+      "coverageIsExact": true
+    }
+  ],
+  "generatedAt": "2026-12-18T18:48:23.617Z"
+}

@@ -1,0 +1,154 @@
+name: AUD16 — CI
+
+# Every job here runs on a fork's pull request too: no repository secret is
+# used, so a contributor can see the checks pass before opening a PR.
+#
+# What this workflow does NOT do, and says so in a comment: it does not run
+# the place-and-route, the decks or the signoff. Those need the IHP PDK and
+# the foundry containers, and the PDK is NOT redistributed. docs/REPRODUCE.md
+# gives the exact commands and the pinned commit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Artefact integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The required artefacts are present
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in \
+            README.md LICENSE NOTICE LICENSES.md THIRD-PARTY-LICENSES.md \
+            CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md \
+            MANIFEST.json Makefile \
+            spec/device.json spec/wiring.json spec/floorplan.json \
+            gds/photonip_aud16_floorplan.gds.gz gds/photonip_aud16.lef \
+            gds/photonip_aud16_legacy_routed.gds.gz \
+            reports/bench-report.json reports/tapeout-readiness.json \
+            reports/tapeout-readiness.md reports/gates.md reports/gates.json \
+            reports/re-measure.json reports/decks-floorplan.json \
+            rtl/photonip_aud16.sv rtl/picorv32.v rtl/PICORV32-LICENSE \
+            rtl/harden/photonip_aud16_flat.sv \
+            tb/tb_photonip_aud16.sv tb/tb_rv32imc_core.sv \
+            constraints/photonip_aud16.sdc \
+            flow/hardening-plan.json flow/partition-plan.json \
+            docs/ARCHITECTURE.md docs/DATASHEET.md docs/PROGRAMMING.md \
+            docs/REPRODUCE.md docs/SIGNOFF-STATUS.md docs/WHAT-THIS-IS-NOT.md \
+            scripts/aud16-release-verify.py
+          do
+            if [ ! -f "$f" ]; then echo "MISSING: $f"; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] || { echo "the release is incomplete"; exit 1; }
+          echo "all required artefacts are present"
+
+      # The one check that matters: it re-derives every published claim from
+      # the shipped evidence and fails when the two disagree. It never
+      # trusts the README.
+      - name: Every published claim re-derives from the evidence
+        run: |
+          set -euo pipefail
+          python3 scripts/aud16-release-verify.py --root .
+
+  rtl:
+    name: RTL simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: The NPU bench
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -o tb \
+            rtl/photonip_aud16_axi_if.sv \
+            rtl/photonip_aud16_axi_memory.sv \
+            rtl/photonip_aud16_npu_flat.sv \
+            rtl/photonip_aud16_npu.sv \
+            tb/tb_photonip_aud16.sv
+          vvp tb
+
+      - name: The core against the instruction-set model
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -o sim.vvp rtl/picorv32.v tb/tb_rv32imc_core.sv
+          vvp sim.vvp
+
+  licence:
+    name: Licence and hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The licence files are present and PicoRV32 is ISC
+        run: |
+          set -euo pipefail
+          for f in LICENSE NOTICE LICENSES.md THIRD-PARTY-LICENSES.md; do
+            [ -f "$f" ] || { echo "MISSING: $f"; exit 1; }
+          done
+          grep -q "ISC" LICENSES.md THIRD-PARTY-LICENSES.md \
+            || { echo "PicoRV32 is not named as ISC"; exit 1; }
+          grep -q "PicoRV32" LICENSES.md THIRD-PARTY-LICENSES.md \
+            || { echo "PicoRV32 is not named"; exit 1; }
+          [ -f rtl/picorv32.v ] && [ -f rtl/PICORV32-LICENSE ] \
+            || { echo "the core and its licence must travel together"; exit 1; }
+
+      - name: No credential-shaped material
+        run: |
+          set -euo pipefail
+          # The same patterns the verifier scans with.
+          if git ls-files -z | xargs -0 grep -lEI \
+            'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}' \
+            2>/dev/null; then
+            echo "a credential-shaped match was found — see SECURITY.md"
+            exit 1
+          fi
+          echo "no credential-shaped material"
+
+  size:
+    name: Publication ceiling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No published file over 90 MiB, and no tool intermediates
+        run: |
+          set -euo pipefail
+          # 90 MiB.
+          oversized=$(find . -type f -not -path './.git/*' -size +94371840c)
+          if [ -n "$oversized" ]; then
+            echo "a published file exceeds the 90 MiB ceiling:"
+            echo "$oversized"
+            exit 1
+          fi
+          # The tool databases and delay formats are never shipped.
+          intermediates=$(find . -type f -not -path './.git/*' \
+            \( -name '*.odb' -o -name '*.def' -o -name '*.spef' -o -name '*.sdf' \))
+          if [ -n "$intermediates" ]; then
+            echo "a tool intermediate shipped:"
+            echo "$intermediates"
+            exit 1
+          fi
+          # The die ships gzipped.
+          [ -f gds/photonip_aud16_legacy_routed.gds.gz ] \
+            || { echo "the routed die must ship gzipped"; exit 1; }
+          if find . -type f -not -path './.git/*' -name '*.gds' | grep -q .; then
+            echo "an uncompressed GDS shipped — it must be gzipped"
+            exit 1
+          fi
+          echo "the publication ceiling holds"

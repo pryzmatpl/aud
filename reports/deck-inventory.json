@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "photonip.deck-inventory/v1",
+  "pdk": "ihp-sg13g2",
+  "resolvedPdkRoot": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2",
+  "searched": [
+    "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/ihp-sg13g2",
+    "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip/.pdk-cache/ihp-sg13g2",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip/.pdk-cache",
+    "/workspace/IHP-Open-PDK/ihp-sg13g2",
+    "/workspace/IHP-Open-PDK",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip/.pdk-root",
+    "/home/node/.jaisiu/workspace/jaisiu/.pdk-root",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip/pdk",
+    "/home/node/.jaisiu/workspace/jaisiu/pdk",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip/pdk/ihp-sg13g2",
+    "/home/node/.jaisiu/workspace/jaisiu/pdk/ihp-sg13g2",
+    "/home/node/.jaisiu/workspace/jaisiu/packages/photonip",
+    "/home/node/.jaisiu/workspace/jaisiu"
+  ],
+  "decks": [
+    {
+      "deck": "drc",
+      "path": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc",
+      "exists": true,
+      "status": "found"
+    },
+    {
+      "deck": "lvs",
+      "path": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/lvs/sg13g2.lvs",
+      "exists": true,
+      "status": "found"
+    },
+    {
+      "deck": "antenna",
+      "path": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/antenna.drc",
+      "exists": true,
+      "status": "found"
+    },
+    {
+      "deck": "density",
+      "path": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/density.drc",
+      "exists": true,
+      "status": "found"
+    },
+    {
+      "deck": "precheck",
+      "path": null,
+      "exists": false,
+      "status": "not_applicable",
+      "reason": "the IHP SG13G2 PDK ships no precheck deck: it publishes the precheck rules as a document (drc/docs/precheck_rules.md) and no runnable KLayout deck, so the precheck coverage is the DRC deck's own rule set"
+    }
+  ]
+}

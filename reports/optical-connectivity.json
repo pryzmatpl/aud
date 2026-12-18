@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "photonip.manufacture-optical/v1",
+  "topCell": "photonip_aud16",
+  "unlabelled": false,
+  "nets": [
+    {
+      "name": "PHOTONIP / AUD16 REFERENCE+adc+adc_in_n+adc_in_p+clk+clock+cpu+dac+dac_out_n+dac_out_p+debug+dsp+gpio+gpio_0+gpio_1+gpio_2+gpio_3+gpio_4+gpio_5+gpio_6+gpio_7+i2c+i2c_scl+i2c_sda+i2s+i2s_bclk+i2s_din+i2s_dout+i2s_lrck+interconnect+jtag_tck+jtag_tdi+jtag_tdo+jtag_tms+jtag_trst_n+link+link_rx_n+link_rx_p+link_tx_n+link_tx_p+npu+plic+pqc+rom+rst_n+rtc_clk+spi+spi_cs_n+spi_miso+spi_mosi+spi_sck+sram+timer+uart+uart_rx+uart_tx+vdd_aon+vdd_core+vdd_io+vss_aon+vss_core+vss_io+watchdog",
+      "labels": [
+        "PHOTONIP / AUD16 REFERENCE",
+        "adc",
+        "adc_in_n",
+        "adc_in_p",
+        "clk",
+        "clock",
+        "cpu",
+        "dac",
+        "dac_out_n",
+        "dac_out_p",
+        "debug",
+        "dsp",
+        "gpio",
+        "gpio_0",
+        "gpio_1",
+        "gpio_2",
+        "gpio_3",
+        "gpio_4",
+        "gpio_5",
+        "gpio_6",
+        "gpio_7",
+        "i2c",
+        "i2c_scl",
+        "i2c_sda",
+        "i2s",
+        "i2s_bclk",
+        "i2s_din",
+        "i2s_dout",
+        "i2s_lrck",
+        "interconnect",
+        "jtag_tck",
+        "jtag_tdi",
+        "jtag_tdo",
+        "jtag_tms",
+        "jtag_trst_n",
+        "link",
+        "link_rx_n",
+        "link_rx_p",
+        "link_tx_n",
+        "link_tx_p",
+        "npu",
+        "plic",
+        "pqc",
+        "rom",
+        "rst_n",
+        "rtc_clk",
+        "spi",
+        "spi_cs_n",
+        "spi_miso",
+        "spi_mosi",
+        "spi_sck",
+        "sram",
+        "timer",
+        "uart",
+        "uart_rx",
+        "uart_tx",
+        "vdd_aon",
+        "vdd_core",
+        "vdd_io",
+        "vss_aon",
+        "vss_core",
+        "vss_io",
+        "watchdog"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "PHOTONIP / AUD16 REFERENCE+adc+adc_in_n+adc_in_p+clk+clock+cpu+dac+dac_out_n+dac_out_p+debug+dsp+gpio+gpio_0+gpio_1+gpio_2+gpio_3+gpio_4+gpio_5+gpio_6+gpio_7+i2c+i2c_scl+i2c_sda+i2s+i2s_bclk+i2s_din+i2s_dout+i2s_lrck+interconnect+jtag_tck+jtag_tdi+jtag_tdo+jtag_tms+jtag_trst_n+link+link_rx_n+link_rx_p+link_tx_n+link_tx_p+npu+plic+pqc+rom+rst_n+rtc_clk+spi+spi_cs_n+spi_miso+spi_mosi+spi_sck+sram+timer+uart+uart_rx+uart_tx+vdd_aon+vdd_core+vdd_io+vss_aon+vss_core+vss_io+watchdog",
+      "labels": [
+        "PHOTONIP / AUD16 REFERENCE",
+        "adc",
+        "adc_in_n",
+        "adc_in_p",
+        "clk",
+        "clock",
+        "cpu",
+        "dac",
+        "dac_out_n",
+        "dac_out_p",
+        "debug",
+        "dsp",
+        "gpio",
+        "gpio_0",
+        "gpio_1",
+        "gpio_2",
+        "gpio_3",
+        "gpio_4",
+        "gpio_5",
+        "gpio_6",
+        "gpio_7",
+        "i2c",
+        "i2c_scl",
+        "i2c_sda",
+        "i2s",
+        "i2s_bclk",
+        "i2s_din",
+        "i2s_dout",
+        "i2s_lrck",
+        "interconnect",
+        "jtag_tck",
+        "jtag_tdi",
+        "jtag_tdo",
+        "jtag_tms",
+        "jtag_trst_n",
+        "link",
+        "link_rx_n",
+        "link_rx_p",
+        "link_tx_n",
+        "link_tx_p",
+        "npu",
+        "plic",
+        "pqc",
+        "rom",
+        "rst_n",
+        "rtc_clk",
+        "spi",
+        "spi_cs_n",
+        "spi_miso",
+        "spi_mosi",
+        "spi_sck",
+        "sram",
+        "timer",
+        "uart",
+        "uart_rx",
+        "uart_tx",
+        "vdd_aon",
+        "vdd_core",
+        "vdd_io",
+        "vss_aon",
+        "vss_core",
+        "vss_io",
+        "watchdog"
+      ],
+      "layers": [
+        "9/0"
+      ]
+    },
+    {
+      "name": "cpu",
+      "labels": [
+        "cpu"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "npu",
+      "labels": [
+        "npu"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "sram",
+      "labels": [
+        "sram"
+      ],
+      "layers": [
+        "10/0"
+      ]
+    },
+    {
+      "name": "rom",
+      "labels": [
+        "rom"
+      ],
+      "layers": [
+        "10/0"
+      ]
+    },
+    {
+      "name": "pqc",
+      "labels": [
+        "pqc"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "link",
+      "labels": [
+        "link"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "interconnect",
+      "labels": [
+        "interconnect"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "plic",
+      "labels": [
+        "plic"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "timer",
+      "labels": [
+        "timer"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "watchdog",
+      "labels": [
+        "watchdog"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "clock",
+      "labels": [
+        "clock"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "debug",
+      "labels": [
+        "debug"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "gpio",
+      "labels": [
+        "gpio"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "uart",
+      "labels": [
+        "uart"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "spi",
+      "labels": [
+        "spi"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "i2c",
+      "labels": [
+        "i2c"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "i2s",
+      "labels": [
+        "i2s"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "dsp",
+      "labels": [
+        "dsp"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "dac",
+      "labels": [
+        "dac"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "adc",
+      "labels": [
+        "adc"
+      ],
+      "layers": [
+        "8/0"
+      ]
+    },
+    {
+      "name": "net_22",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_23",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_24",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_25",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_26",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_27",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_28",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "net_29",
+      "labels": [],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "adc+clock+cpu+dac+debug+dsp+gpio+i2c+i2s+interconnect+link+npu+plic+pqc+rom+spi+sram+timer+uart+watchdog",
+      "labels": [
+        "adc",
+        "clock",
+        "cpu",
+        "dac",
+        "debug",
+        "dsp",
+        "gpio",
+        "i2c",
+        "i2s",
+        "interconnect",
+        "link",
+        "npu",
+        "plic",
+        "pqc",
+        "rom",
+        "spi",
+        "sram",
+        "timer",
+        "uart",
+        "watchdog"
+      ],
+      "layers": [
+        "126/0"
+      ]
+    },
+    {
+      "name": "net_31",
+      "labels": [],
+      "layers": [
+        "30/0"
+      ]
+    },
+    {
+      "name": "net_32",
+      "labels": [],
+      "layers": [
+        "67/0"
+      ]
+    },
+    {
+      "name": "net_33",
+      "labels": [],
+      "layers": [
+        "50/0"
+      ]
+    },
+    {
+      "name": "vdd_core",
+      "labels": [
+        "vdd_core"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vdd_core",
+      "labels": [
+        "vdd_core"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "vss_core",
+      "labels": [
+        "vss_core"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vss_core",
+      "labels": [
+        "vss_core"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "vdd_io",
+      "labels": [
+        "vdd_io"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vdd_io",
+      "labels": [
+        "vdd_io"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "vss_io",
+      "labels": [
+        "vss_io"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vss_io",
+      "labels": [
+        "vss_io"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "vdd_aon",
+      "labels": [
+        "vdd_aon"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vdd_aon",
+      "labels": [
+        "vdd_aon"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "vss_aon",
+      "labels": [
+        "vss_aon"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "vss_aon",
+      "labels": [
+        "vss_aon"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "clk",
+      "labels": [
+        "clk"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "clk",
+      "labels": [
+        "clk"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "rtc_clk",
+      "labels": [
+        "rtc_clk"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "rtc_clk",
+      "labels": [
+        "rtc_clk"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "rst_n",
+      "labels": [
+        "rst_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "rst_n",
+      "labels": [
+        "rst_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "uart_tx",
+      "labels": [
+        "uart_tx"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "uart_tx",
+      "labels": [
+        "uart_tx"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "uart_rx",
+      "labels": [
+        "uart_rx"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "uart_rx",
+      "labels": [
+        "uart_rx"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "spi_sck",
+      "labels": [
+        "spi_sck"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "spi_sck",
+      "labels": [
+        "spi_sck"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "spi_mosi",
+      "labels": [
+        "spi_mosi"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "spi_mosi",
+      "labels": [
+        "spi_mosi"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "spi_miso",
+      "labels": [
+        "spi_miso"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "spi_miso",
+      "labels": [
+        "spi_miso"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "spi_cs_n",
+      "labels": [
+        "spi_cs_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "spi_cs_n",
+      "labels": [
+        "spi_cs_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2c_scl",
+      "labels": [
+        "i2c_scl"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2c_scl",
+      "labels": [
+        "i2c_scl"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2c_sda",
+      "labels": [
+        "i2c_sda"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2c_sda",
+      "labels": [
+        "i2c_sda"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_0",
+      "labels": [
+        "gpio_0"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_0",
+      "labels": [
+        "gpio_0"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_1",
+      "labels": [
+        "gpio_1"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_1",
+      "labels": [
+        "gpio_1"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_2",
+      "labels": [
+        "gpio_2"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_2",
+      "labels": [
+        "gpio_2"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_3",
+      "labels": [
+        "gpio_3"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_3",
+      "labels": [
+        "gpio_3"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_4",
+      "labels": [
+        "gpio_4"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_4",
+      "labels": [
+        "gpio_4"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_5",
+      "labels": [
+        "gpio_5"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_5",
+      "labels": [
+        "gpio_5"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_6",
+      "labels": [
+        "gpio_6"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_6",
+      "labels": [
+        "gpio_6"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "gpio_7",
+      "labels": [
+        "gpio_7"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "gpio_7",
+      "labels": [
+        "gpio_7"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "jtag_tck",
+      "labels": [
+        "jtag_tck"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "jtag_tck",
+      "labels": [
+        "jtag_tck"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "jtag_tms",
+      "labels": [
+        "jtag_tms"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "jtag_tms",
+      "labels": [
+        "jtag_tms"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "jtag_tdi",
+      "labels": [
+        "jtag_tdi"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "jtag_tdi",
+      "labels": [
+        "jtag_tdi"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "jtag_tdo",
+      "labels": [
+        "jtag_tdo"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "jtag_tdo",
+      "labels": [
+        "jtag_tdo"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "jtag_trst_n",
+      "labels": [
+        "jtag_trst_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "jtag_trst_n",
+      "labels": [
+        "jtag_trst_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "link_tx_p",
+      "labels": [
+        "link_tx_p"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "link_tx_p",
+      "labels": [
+        "link_tx_p"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "link_tx_n",
+      "labels": [
+        "link_tx_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "link_tx_n",
+      "labels": [
+        "link_tx_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "link_rx_p",
+      "labels": [
+        "link_rx_p"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "link_rx_p",
+      "labels": [
+        "link_rx_p"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "link_rx_n",
+      "labels": [
+        "link_rx_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "link_rx_n",
+      "labels": [
+        "link_rx_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2s_bclk",
+      "labels": [
+        "i2s_bclk"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2s_bclk",
+      "labels": [
+        "i2s_bclk"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2s_lrck",
+      "labels": [
+        "i2s_lrck"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2s_lrck",
+      "labels": [
+        "i2s_lrck"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2s_din",
+      "labels": [
+        "i2s_din"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2s_din",
+      "labels": [
+        "i2s_din"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "i2s_dout",
+      "labels": [
+        "i2s_dout"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "i2s_dout",
+      "labels": [
+        "i2s_dout"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "dac_out_p",
+      "labels": [
+        "dac_out_p"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "dac_out_p",
+      "labels": [
+        "dac_out_p"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "dac_out_n",
+      "labels": [
+        "dac_out_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "dac_out_n",
+      "labels": [
+        "dac_out_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "adc_in_p",
+      "labels": [
+        "adc_in_p"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "adc_in_p",
+      "labels": [
+        "adc_in_p"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    },
+    {
+      "name": "adc_in_n",
+      "labels": [
+        "adc_in_n"
+      ],
+      "layers": [
+        "134/0"
+      ]
+    },
+    {
+      "name": "adc_in_n",
+      "labels": [
+        "adc_in_n"
+      ],
+      "layers": [
+        "134/2"
+      ]
+    }
+  ],
+  "sourceNetCount": 118,
+  "shippedNetCount": 118,
+  "preserved": true
+}

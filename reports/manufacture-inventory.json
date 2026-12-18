@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "photonip.manufacture-inventory/v1",
+  "topCell": "photonip_aud16",
+  "dieUm": {
+    "x0": 2,
+    "y0": 2,
+    "x1": 2838,
+    "y1": 2838
+  },
+  "dieAreaUm2": 8042896,
+  "cells": [
+    {
+      "name": "photonip_aud16",
+      "elements": 198,
+      "placements": 0,
+      "bboxUm": {
+        "x0": 2,
+        "y0": 2,
+        "x1": 2838,
+        "y1": 2838
+      }
+    }
+  ],
+  "layers": [
+    {
+      "layer": 8,
+      "datatype": 0,
+      "name": "metal1",
+      "elements": 22
+    },
+    {
+      "layer": 9,
+      "datatype": 0,
+      "name": "passiv",
+      "elements": 4
+    },
+    {
+      "layer": 10,
+      "datatype": 0,
+      "name": "metal2",
+      "elements": 2
+    },
+    {
+      "layer": 30,
+      "datatype": 0,
+      "name": "metal3",
+      "elements": 1
+    },
+    {
+      "layer": 50,
+      "datatype": 0,
+      "name": "metal4",
+      "elements": 1
+    },
+    {
+      "layer": 63,
+      "datatype": 0,
+      "name": "text",
+      "elements": 63
+    },
+    {
+      "layer": 67,
+      "datatype": 0,
+      "name": "metal5",
+      "elements": 1
+    },
+    {
+      "layer": 126,
+      "datatype": 0,
+      "name": "topMetal1",
+      "elements": 12
+    },
+    {
+      "layer": 134,
+      "datatype": 0,
+      "name": "topMetal2",
+      "elements": 50
+    },
+    {
+      "layer": 134,
+      "datatype": 2,
+      "name": "topMetal2Pin",
+      "elements": 42
+    }
+  ],
+  "heaters": [],
+  "ports": [
+    {
+      "name": "cpu",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1789.135,
+      "y": 992.9350000000001
+    },
+    {
+      "name": "npu",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 729.48,
+      "y": 2299.96
+    },
+    {
+      "name": "sram",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1766.035,
+      "y": 435.2
+    },
+    {
+      "name": "rom",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 365.58,
+      "y": 2314.195
+    },
+    {
+      "name": "pqc",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2315.28,
+      "y": 425.27500000000003
+    },
+    {
+      "name": "link",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2329.6150000000002,
+      "y": 966.71
+    },
+    {
+      "name": "interconnect",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2208.065,
+      "y": 1922.055
+    },
+    {
+      "name": "plic",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2439.08,
+      "y": 2256.8450000000003
+    },
+    {
+      "name": "timer",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 277.77,
+      "y": 2581.96
+    },
+    {
+      "name": "watchdog",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1015.75,
+      "y": 2559.935
+    },
+    {
+      "name": "clock",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1332.325,
+      "y": 2281.77
+    },
+    {
+      "name": "debug",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2191.375,
+      "y": 2263.395
+    },
+    {
+      "name": "gpio",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1622.2150000000001,
+      "y": 2273.75
+    },
+    {
+      "name": "uart",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 533.3100000000001,
+      "y": 2581.96
+    },
+    {
+      "name": "spi",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1921.7,
+      "y": 2273.75
+    },
+    {
+      "name": "i2c",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 788.845,
+      "y": 2581.96
+    },
+    {
+      "name": "i2s",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1034.99,
+      "y": 2297.265
+    },
+    {
+      "name": "dsp",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1766.895,
+      "y": 1495.7350000000001
+    },
+    {
+      "name": "dac",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1747.7,
+      "y": 1938.82
+    },
+    {
+      "name": "adc",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2258.105,
+      "y": 1487.21
+    },
+    {
+      "name": "vdd_core",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 210.91,
+      "y": 2750
+    },
+    {
+      "name": "vss_core",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 210.91
+    },
+    {
+      "name": "vdd_io",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 210.91,
+      "y": 90
+    },
+    {
+      "name": "vss_io",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 210.91
+    },
+    {
+      "name": "vdd_aon",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 452.725,
+      "y": 2750
+    },
+    {
+      "name": "vss_aon",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 452.725
+    },
+    {
+      "name": "clk",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 452.725,
+      "y": 90
+    },
+    {
+      "name": "rtc_clk",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 452.725
+    },
+    {
+      "name": "rst_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 694.545,
+      "y": 2750
+    },
+    {
+      "name": "uart_tx",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 694.545
+    },
+    {
+      "name": "uart_rx",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 694.545,
+      "y": 90
+    },
+    {
+      "name": "spi_sck",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 694.545
+    },
+    {
+      "name": "spi_mosi",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 936.365,
+      "y": 2750
+    },
+    {
+      "name": "spi_miso",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 936.365
+    },
+    {
+      "name": "spi_cs_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 936.365,
+      "y": 90
+    },
+    {
+      "name": "i2c_scl",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 936.365
+    },
+    {
+      "name": "i2c_sda",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1178.18,
+      "y": 2750
+    },
+    {
+      "name": "gpio_0",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 1178.18
+    },
+    {
+      "name": "gpio_1",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1178.18,
+      "y": 90
+    },
+    {
+      "name": "gpio_2",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 1178.18
+    },
+    {
+      "name": "gpio_3",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1420,
+      "y": 2750
+    },
+    {
+      "name": "gpio_4",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 1420
+    },
+    {
+      "name": "gpio_5",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1420,
+      "y": 90
+    },
+    {
+      "name": "gpio_6",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 1420
+    },
+    {
+      "name": "gpio_7",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1661.82,
+      "y": 2750
+    },
+    {
+      "name": "jtag_tck",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 1661.82
+    },
+    {
+      "name": "jtag_tms",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1661.82,
+      "y": 90
+    },
+    {
+      "name": "jtag_tdi",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 1661.82
+    },
+    {
+      "name": "jtag_tdo",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1903.635,
+      "y": 2750
+    },
+    {
+      "name": "jtag_trst_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 1903.635
+    },
+    {
+      "name": "link_tx_p",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 1903.635,
+      "y": 90
+    },
+    {
+      "name": "link_tx_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 1903.635
+    },
+    {
+      "name": "link_rx_p",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2145.455,
+      "y": 2750
+    },
+    {
+      "name": "link_rx_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 2145.455
+    },
+    {
+      "name": "i2s_bclk",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2145.455,
+      "y": 90
+    },
+    {
+      "name": "i2s_lrck",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 2145.455
+    },
+    {
+      "name": "i2s_din",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2387.275,
+      "y": 2750
+    },
+    {
+      "name": "i2s_dout",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 2387.275
+    },
+    {
+      "name": "dac_out_p",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2387.275,
+      "y": 90
+    },
+    {
+      "name": "dac_out_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 90,
+      "y": 2387.275
+    },
+    {
+      "name": "adc_in_p",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2629.09,
+      "y": 2750
+    },
+    {
+      "name": "adc_in_n",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 2750,
+      "y": 2629.09
+    },
+    {
+      "name": "PHOTONIP / AUD16 REFERENCE",
+      "source": "label",
+      "layer": 63,
+      "datatype": 0,
+      "x": 20,
+      "y": 2820
+    }
+  ],
+  "portsEnumerable": true,
+  "missingElements": []
+}

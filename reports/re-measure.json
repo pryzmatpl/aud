@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "photonip.re-measure/v1",
+  "generatedAt": "2026-12-18T19:56:37.124Z",
+  "subject": null,
+  "subjectReason": "no routed die under harden/gds/ (top_filled.gds, top_routed.gds, the stitched equivalent). The run's hardening flow has not executed: harden/pnr/, harden/netlist/, harden/reports/ and harden/gds/ are absent. The only GDS is gds/photonip_aud16.gds, the device pipeline's floorplan — readiness.json states it is not placed-and-routed; it is not substituted for the die.",
+  "rows": [
+    {
+      "row": "sta.typ",
+      "kind": "sta",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no routed die: no routed die under harden/gds/ (top_filled.gds, top_routed.gds, the stitched equivalent). The run's hardening flow has not executed: harden/pnr/, harden/netlist/, harden/reports/ and harden/gds/ are absent. The only GDS is gds/photonip_aud16.gds, the device pipeline's floorplan — readiness.json states it is not placed-and-routed; it is not substituted for the die.",
+      "gdsDigest": null,
+      "producer": "harden/run.sh signoff → CORNER=typ harden/signoff_sta.tcl",
+      "producedAt": null
+    },
+    {
+      "row": "sta.slow",
+      "kind": "sta",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no routed die: no routed die under harden/gds/ (top_filled.gds, top_routed.gds, the stitched equivalent). The run's hardening flow has not executed: harden/pnr/, harden/netlist/, harden/reports/ and harden/gds/ are absent. The only GDS is gds/photonip_aud16.gds, the device pipeline's floorplan — readiness.json states it is not placed-and-routed; it is not substituted for the die.",
+      "gdsDigest": null,
+      "producer": "harden/run.sh signoff → CORNER=slow harden/signoff_sta.tcl",
+      "producedAt": null
+    },
+    {
+      "row": "sta.fast",
+      "kind": "sta",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no routed die: no routed die under harden/gds/ (top_filled.gds, top_routed.gds, the stitched equivalent). The run's hardening flow has not executed: harden/pnr/, harden/netlist/, harden/reports/ and harden/gds/ are absent. The only GDS is gds/photonip_aud16.gds, the device pipeline's floorplan — readiness.json states it is not placed-and-routed; it is not substituted for the die.",
+      "gdsDigest": null,
+      "producer": "harden/run.sh signoff → CORNER=fast harden/signoff_sta.tcl",
+      "producedAt": null
+    },
+    {
+      "row": "drc",
+      "kind": "deck",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no harden/tapeout/decks.json: photonip signoff decks has not been run on this run",
+      "gdsDigest": null,
+      "producer": "photonip signoff decks --run <dir> --decks drc,antenna,density,lvs",
+      "producedAt": null
+    },
+    {
+      "row": "antenna",
+      "kind": "deck",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no harden/tapeout/decks.json: photonip signoff decks has not been run on this run",
+      "gdsDigest": null,
+      "producer": "photonip signoff decks --run <dir> --decks drc,antenna,density,lvs",
+      "producedAt": null
+    },
+    {
+      "row": "density",
+      "kind": "deck",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no harden/tapeout/decks.json: photonip signoff decks has not been run on this run",
+      "gdsDigest": null,
+      "producer": "photonip signoff decks --run <dir> --decks drc,antenna,density,lvs",
+      "producedAt": null
+    },
+    {
+      "row": "lvs",
+      "kind": "deck",
+      "status": "not_run",
+      "count": null,
+      "evidence": null,
+      "reason": "no harden/tapeout/decks.json: photonip signoff decks has not been run on this run",
+      "gdsDigest": null,
+      "producer": "photonip signoff decks --run <dir> --decks drc,antenna,density,lvs",
+      "producedAt": null
+    }
+  ],
+  "densityReport": null,
+  "floorplanObservation": {
+    "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+    "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+    "subject": "floorplan",
+    "signoff": false,
+    "notAClaimAboutTheDie": "the measured subject is the device pipeline's floorplan render (not placed-and-routed). Its coverage is an observation about that drawing, not a density verdict on a hardened die.",
+    "densityReport": "runs/aud16-release/harden/tapeout/density-floorplan.json",
+    "dieAreaUm2": 8042896,
+    "pdk": "ihp-sg13g2",
+    "decks": [
+      {
+        "deck": "drc",
+        "status": "ran",
+        "gate": "pass",
+        "violations": 0,
+        "evidence": "harden/tapeout/floorplan-decks/drc/drc.lyrdb"
+      },
+      {
+        "deck": "lvs",
+        "status": "not_run",
+        "gate": "inconclusive",
+        "violations": null,
+        "evidence": null,
+        "reason": "_only was not set. LVS comparison is disabled for this run; forcing --net_only behavior.\n18-Dec-2026 20:56:00 | INFO    | =============================================================================="
+      },
+      {
+        "deck": "antenna",
+        "status": "ran",
+        "gate": "pass",
+        "violations": 0,
+        "evidence": "harden/tapeout/floorplan-decks/antenna/antenna.lyrdb"
+      },
+      {
+        "deck": "density",
+        "status": "ran",
+        "gate": "fail",
+        "violations": 277,
+        "evidence": "harden/tapeout/floorplan-decks/density/density.lyrdb"
+      }
+    ]
+  },
+  "notes": [],
+  "notClaimed": [
+    "this record summarises the run's own producers; it runs no STA, no deck and no density — each number is read from the producer's artefact named in the row",
+    "a not_run row is not a pass; an absent measurement closes no gate",
+    "tape-out readiness is not claimed: the release gate ledger is regenerated by its own command and is not edited here",
+    "a floorplan observation is not a measurement of a signoff die"
+  ]
+}

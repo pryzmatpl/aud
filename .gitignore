@@ -1,0 +1,13 @@
+# Build artefacts
+*.vvp
+*.vcd
+*.vvp.tmp
+sim.vvp
+sim.log
+simulation.vvp
+# The compiled NPU bench binary the Makefile writes at the repository root.
+# The testbench SOURCES under tb/ are PUBLISHED (CI compiles
+# tb/tb_photonip_aud16.sv and tb/tb_rv32imc_core.sv) and are listed in
+# MANIFEST.json, so the directory must not be ignored.
+/tb
+!/tb/

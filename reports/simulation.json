@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "photonip.device-simulation/v1",
+  "deviceId": "photonip.aud16",
+  "kind": "functional-iss+npu",
+  "clockMHz": 100,
+  "instructions": 2016,
+  "cycles": 2989,
+  "ipc": 0.6744730679156908,
+  "npu": {
+    "macs": 16384,
+    "macsPerCycle": 16,
+    "computeCycles": 1024,
+    "busyCycles": 1056,
+    "utilization": 0.9696969696969697,
+    "peakGops": 3.2,
+    "achievedGops": 0.5481431917029107,
+    "gopsPerW": 4.983264892277873
+  },
+  "power": {
+    "dynamic": 106.96,
+    "leakage": 3.036800000000001,
+    "total": 109.9968
+  },
+  "memory": {
+    "sramBytes": 65536,
+    "npuSramBytes": 0,
+    "romBytes": 32768
+  },
+  "notes": [
+    "Functional RV32I ISS + behavioural NPU. It is not an RTL, gate-level or timing simulation.",
+    "The CPU program executes the RV32I base; the device contract is RV32IMC.",
+    "Achieved GOPS includes control/polling overhead over four inferences, not just the array's dense peak.",
+    "Power is an architectural estimate; see estimates.basis in device.json."
+  ]
+}

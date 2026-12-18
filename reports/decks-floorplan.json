@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "photonip.decks/v1",
+  "pdk": "ihp-sg13g2",
+  "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "pdkTree": {
+    "path": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2",
+    "kind": "pinned-commit-cache",
+    "commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "drcDeckBytes": 18267
+  },
+  "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+  "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+  "currentGdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+  "stale": false,
+  "decks": [
+    {
+      "deck": "drc",
+      "deckPath": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc",
+      "status": "ran",
+      "evidence": "harden/tapeout/floorplan-decks/drc/drc.lyrdb",
+      "summary": "0 violation(s) in the RDB",
+      "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+      "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+      "violations": 0,
+      "evidenceTier": "foundry-deck",
+      "gate": "pass",
+      "engine": {
+        "name": "klayout",
+        "version": "0.30.14"
+      },
+      "differsFrom": {
+        "comparedWith": "drc-report.json",
+        "otherVerdict": "PhotonIP's transcription of the foundry's rules reported 0 violation(s)",
+        "otherEvidenceTier": "transcription",
+        "because": "device rules (transistor, resistor, MIM, inductor recognition layers) well and implant rules (NWell, pBuLay, nSD, pSD) antenna rules 45-degree and notch-specific corner rules latch-up, ESD and seal-ring rules"
+      },
+      "exitCode": 0
+    },
+    {
+      "deck": "lvs",
+      "deckPath": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/lvs/sg13g2.lvs",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "_only was not set. LVS comparison is disabled for this run; forcing --net_only behavior.\n18-Dec-2026 20:56:00 | INFO    | ==============================================================================",
+      "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+      "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+      "evidenceTier": "absent",
+      "gate": "inconclusive",
+      "exitCode": 0
+    },
+    {
+      "deck": "antenna",
+      "deckPath": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/antenna.drc",
+      "status": "ran",
+      "evidence": "harden/tapeout/floorplan-decks/antenna/antenna.lyrdb",
+      "summary": "0 violation(s) in the RDB",
+      "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+      "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+      "violations": 0,
+      "evidenceTier": "foundry-deck",
+      "gate": "pass",
+      "engine": {
+        "name": "klayout",
+        "version": "0.30.14"
+      },
+      "exitCode": 0
+    },
+    {
+      "deck": "density",
+      "deckPath": "/home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/density.drc",
+      "status": "ran",
+      "evidence": "harden/tapeout/floorplan-decks/density/density.lyrdb",
+      "summary": "277 violation(s) in the RDB",
+      "gds": "runs/aud16-release/gds/photonip_aud16.gds",
+      "gdsDigest": "sha256:f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+      "violations": 277,
+      "evidenceTier": "foundry-deck",
+      "gate": "fail",
+      "engine": {
+        "name": "klayout",
+        "version": "0.30.14"
+      },
+      "exitCode": 0
+    }
+  ],
+  "ok": false,
+  "evidenceTier": "foundry-deck",
+  "notes": [
+    "the run declares its PDK as ihp-sg13g2 (harden/hardening-plan.json)",
+    "the run pins its PDK tree at commit 5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "the decks are read from the pinned-commit-cache tree /home/node/.jaisiu/workspace/jaisiu/.pdk-cache/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2, whose drc deck is 18267 B"
+  ],
+  "subject": "floorplan",
+  "signoff": false
+}

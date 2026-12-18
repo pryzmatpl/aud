@@ -1,0 +1,6784 @@
+{
+  "schemaVersion": "photonip.device-spec/v1",
+  "id": "photonip.aud16",
+  "title": "PRIZM AUD16 — 16-bit audio SoC with a native fixed-point DSP path",
+  "profile": {
+    "id": "photonip.aud16.lp",
+    "vendor": "PRIZM",
+    "family": "AUD16",
+    "variant": "A16",
+    "title": "PRIZM AUD16 — 16-bit audio SoC with a native fixed-point DSP path",
+    "summary": "A 16-bit audio SoC: an RV32IMC control core, an I2S digital audio interface, a stereo 16-bit sigma-delta DAC and ADC, and a native 16-bit fixed-point DSP engine with a biquad filter bank and a mixer.",
+    "useCase": "Headphone, speaker and line-level audio front-ends — USB-C dongles, smart-speaker endpoints, microphone arrays and instrument preamplifiers — where 16-bit CD-quality samples are the interface contract and the control path is modest.",
+    "isa": "RV32IMC",
+    "abi": "ilp32",
+    "xlen": 32,
+    "busDataWidth": 32,
+    "addressWidth": 32,
+    "clockMHz": 100,
+    "npuRows": 4,
+    "npuCols": 4,
+    "npuSramKiB": 0,
+    "sramKiB": 64,
+    "romKiB": 32,
+    "pqcAlgorithms": [],
+    "linkKind": "uart-spi-i2s",
+    "tmr": false,
+    "pdkId": "ihp-sg13g2",
+    "processNodeNm": 130
+  },
+  "compatibility": {
+    "profile": "photonip-aud16",
+    "isa": "RV32IMC",
+    "abi": "ilp32",
+    "bus": "AXI4-Lite",
+    "busDataWidth": 32,
+    "addressWidth": 32,
+    "debug": "RISC-V Debug 0.13 abstract-command subset",
+    "pdk": "ihp-sg13g2",
+    "claimed": [
+      "ISA-level interoperability with RV32IMC + Zicsr machine-mode software",
+      "AXI4-Lite master/slave integration at 32-bit data width",
+      "A 16-bit signed sample path end to end: I2S interface, sigma-delta converters and the DSP engine all carry 16-bit samples",
+      "A native 16-bit fixed-point DSP datapath: biquad filtering and mixing in 16-bit arithmetic, not 32-bit arithmetic carrying 16-bit data",
+      "Stereo I2S with a configurable frame format and a 32-bit frame slot carrying 16-bit samples"
+    ],
+    "notClaimed": [
+      "Silicon-proven timing, power or yield",
+      "A foundry DRC/LVS signoff",
+      "Any vendor, product or mask compatibility",
+      "A THD+N, SNR or dynamic-range figure: no converter has been simulated against an analogue model, so the audio performance of the signal chain is not characterised",
+      "The analogue behaviour of the sigma-delta loop: the decimation filter and the analog output stage are specified, not verified",
+      "A 16-bit processor: the control core is a 32-bit RV32IMC machine, and the 16-bit width is a property of the audio sample path",
+      "USB Audio Class compliance: the USB interface is not part of this device"
+    ],
+    "notes": [
+      "AUD16 is PhotonIP's own reference design, not a vendor product claim.",
+      "\"16-bit\" describes the audio sample format and the DSP datapath width. It does not describe the control core, which is 32-bit.",
+      "The device carries no inference array and no post-quantum crypto: an audio endpoint has no use for either, and omitting them is what keeps the die inside a small package's power envelope.",
+      "The digital audio interface is I2S/LJFS framed. The interface contract is the frame geometry, not a byte stream."
+    ]
+  },
+  "binding": {
+    "deckId": "ihp-sg13g2",
+    "deckVersion": "1.0.0",
+    "deckDigest": "sha256:2d08b8259da5148cedc7a8f578c0b30370651e1b0f017ae9a56acbe86dffedc1",
+    "synthetic": false
+  },
+  "strategy": {
+    "id": "photonip.open-silicon/v1",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "pdkPolicy": "Open PDK first (IHP SG13G2, sky130, GF180). PDK files are downloaded and indexed, never redistributed. Commercial-PDK designs are out of scope for the open release.",
+    "targetPdk": "IHP SG13G2 (open PDK, 130 nm)",
+    "repoLayout": [
+      "rtl/",
+      "tb/",
+      "flow/",
+      "gds/",
+      "reports/",
+      "docs/",
+      "ai_artifacts/"
+    ],
+    "requiredArtifacts": [
+      "Source RTL (SystemVerilog) and constraints",
+      "Self-checking testbenches, reference models and verification scripts",
+      "Flow scripts/configs: OpenLane/OpenROAD, Yosys, Magic, KLayout",
+      "Flat-port full-die hardening flow with deterministic macro/pin placement and a digest-bound run report",
+      "GDSII or equivalent layout, plus extracted netlists when available",
+      "Signoff reports: DRC, LVS, STA, power, lock/functional results",
+      "Behavioural/real-number models for mixed-signal blocks",
+      "AI provenance: prompts, agent traces, human interventions, generators, feedback loops",
+      "Screenshots or layout views of key blocks",
+      "README with story, key results, reproduction commands and licence",
+      "LICENSE, NOTICE and attribution of AI tool/model and human role"
+    ],
+    "releaseLadder": [
+      {
+        "state": "blueprint-complete",
+        "requirement": "Device spec, RTL/reference package, bench, simulation, floorplan, GDS/LEF/DEF and viewer are reproducible from the committed generator."
+      },
+      {
+        "state": "local-verified",
+        "requirement": "Local preconditions pass: wiring, functional bench, local DRC subset, package completeness and manifest digests."
+      },
+      {
+        "state": "tapeout-ready",
+        "requirement": "All applicable G-R1-* gates pass with independent evidence: signoff, STA, power, PDK DRC/LVS, package, yield, manufacturing binding and replay."
+      },
+      {
+        "state": "released",
+        "requirement": "A digest-addressed, immutable release package is published with a human approval and post-release validation plan."
+      }
+    ],
+    "publication": [
+      "Publish one complete, well-documented design before adding breadth.",
+      "Tag releases at verified milestones; keep the generator and AI provenance in the same tree.",
+      "Submit to Tiny Tapeout, Efabless/ChipIgnite, SSCS open-source ecosystem chipathons and OpenFASOC when the design fits the shuttle.",
+      "Write a public process note covering the prompts, agent/human split, failures, limits and evidence.",
+      "Offer a commercial/dual-licence path alongside the Apache-2.0 release."
+    ],
+    "aiProvenance": [
+      "Record the operator prompts verbatim.",
+      "Record the agent/tool sequence and the commit that produced each artefact.",
+      "Record human interventions and approvals as first-class evidence.",
+      "Keep the generator scripts and feedback-loop notes; do not publish only the netlist.",
+      "State that AI-generated content is not a warranty and remains subject to the same gates as human-authored content."
+    ]
+  },
+  "parameters": {
+    "clockMHz": 100,
+    "npuRows": 4,
+    "npuCols": 4,
+    "npuMacs": 16,
+    "sramKiB": 64,
+    "npuSramKiB": 0,
+    "romKiB": 32,
+    "tmr": 0,
+    "dieWidthMm": 2.8400000000000007,
+    "dieHeightMm": 2.8400000000000007,
+    "padCount": 42
+  },
+  "blocks": [
+    {
+      "id": "cpu",
+      "name": "RV32IMC core",
+      "kind": "cpu",
+      "domain": "compute",
+      "description": "Single-issue in-order RV32IMC machine-mode core with AXI4-Lite master and Debug 0.13 port. The device wraps an external core; it does not ship one.",
+      "bus": "axi4-lite",
+      "areaMm2": 0.16,
+      "powerMw": 12,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master: DMA into system memory"
+        },
+        {
+          "name": "irq",
+          "direction": "input",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from the PLIC"
+        },
+        {
+          "name": "debug",
+          "direction": "slave",
+          "kind": "native",
+          "width": 1,
+          "description": "RISC-V Debug abstract-command port"
+        }
+      ],
+      "rtlModule": "picorv32_axi",
+      "ipSource": "external-open-source",
+      "license": "core-dependent (wrapper is Apache-2.0)",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5466,
+        "y": 0.7503968781459356,
+        "widthMm": 0.48507125007266594,
+        "heightMm": 0.48507125007266594
+      }
+    },
+    {
+      "id": "npu",
+      "name": "INT8 systolic NPU 4×4",
+      "kind": "npu",
+      "domain": "compute",
+      "description": "Dense INT8 GEMM array with 16 MACs, 0 KiB local tile buffer, AXI4-Lite control and a dedicated SRAM tile port.",
+      "bus": "axi4-lite",
+      "baseAddress": 1073741824,
+      "sizeBytes": 65536,
+      "areaMm2": 0.056,
+      "powerMw": 34.96,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "mem",
+          "direction": "master",
+          "kind": "native",
+          "width": 32,
+          "description": "Dedicated SRAM tile port: input, weight and output reads/writes"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_aud16_npu_flat",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.6111603427091854,
+        "y": 2.1816387426580817,
+        "widthMm": 0.23664319132398465,
+        "heightMm": 0.23664319132398465
+      }
+    },
+    {
+      "id": "sram",
+      "name": "System SRAM 64 KiB",
+      "kind": "sram",
+      "domain": "memory",
+      "description": "Single-port SRAM macro for weights, activations, stacks and the inference runtime.",
+      "bus": "axi4-lite",
+      "baseAddress": 536870912,
+      "sizeBytes": 65536,
+      "areaMm2": 0.224,
+      "powerMw": 8,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "mem_b",
+          "direction": "slave",
+          "kind": "native",
+          "width": 32,
+          "description": "Second SRAM port for the NPU tile engine"
+        }
+      ],
+      "rtlModule": "photonip_axi_sram_64k",
+      "ipSource": "vendor",
+      "license": "memory-compiler dependent",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5466,
+        "y": 0.18,
+        "widthMm": 0.4388741577215381,
+        "heightMm": 0.5103968781459356
+      }
+    },
+    {
+      "id": "rom",
+      "name": "Boot ROM 32 KiB",
+      "kind": "rom",
+      "domain": "memory",
+      "description": "Mask ROM containing the reset vector, secure-boot header and the inference runtime loader.",
+      "bus": "axi4-lite",
+      "baseAddress": 0,
+      "sizeBytes": 32768,
+      "areaMm2": 0.09839999999999999,
+      "powerMw": 1.5,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        }
+      ],
+      "rtlModule": "photonip_boot_rom_1k",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.18,
+        "y": 2.1816387426580817,
+        "widthMm": 0.3711603427091854,
+        "heightMm": 0.26511453050656103
+      }
+    },
+    {
+      "id": "pqc",
+      "name": "Post-quantum crypto",
+      "kind": "pqc",
+      "domain": "security",
+      "description": "Lattice NTT engine for  with a TRNG interface and key-isolation registers.",
+      "bus": "axi4-lite",
+      "baseAddress": 1073807360,
+      "sizeBytes": 16384,
+      "areaMm2": 0.18,
+      "powerMw": 6,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_pqc",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.045474157721538,
+        "y": 0.18,
+        "widthMm": 0.539607700638376,
+        "heightMm": 0.49055245512579637
+      }
+    },
+    {
+      "id": "link",
+      "name": "Resilient link (uart-spi-i2s)",
+      "kind": "link",
+      "domain": "io",
+      "description": "Packet framer, FEC and authenticated telemetry engine for high-reliability, low-bandwidth links.",
+      "bus": "axi4-lite",
+      "baseAddress": 1073872896,
+      "sizeBytes": 16384,
+      "areaMm2": 0.14,
+      "powerMw": 11,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "rf",
+          "direction": "bidirectional",
+          "kind": "analog",
+          "width": 2,
+          "description": "Differential link front-end"
+        }
+      ],
+      "rtlModule": "photonip_link",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.091671250072666,
+        "y": 0.7503968781459356,
+        "widthMm": 0.47588926047484426,
+        "heightMm": 0.43262660043167656
+      }
+    },
+    {
+      "id": "interconnect",
+      "name": "AXI4-Lite crossbar",
+      "kind": "interconnect",
+      "domain": "infra",
+      "description": "One CPU master to fourteen slaves, with address decode, response mux and exclusive-access rejection.",
+      "bus": "none",
+      "areaMm2": 0.09,
+      "powerMw": 4,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_cpu",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "CPU master port"
+        },
+        {
+          "name": "m_sram",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to sram"
+        },
+        {
+          "name": "m_rom",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to rom"
+        },
+        {
+          "name": "m_npu",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to npu"
+        },
+        {
+          "name": "m_pqc",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to pqc"
+        },
+        {
+          "name": "m_link",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to link"
+        },
+        {
+          "name": "m_timer",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to timer"
+        },
+        {
+          "name": "m_watchdog",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to watchdog"
+        },
+        {
+          "name": "m_plic",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to plic"
+        },
+        {
+          "name": "m_clock",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to clock"
+        },
+        {
+          "name": "m_debug",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to debug"
+        },
+        {
+          "name": "m_gpio",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to gpio"
+        },
+        {
+          "name": "m_uart",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to uart"
+        },
+        {
+          "name": "m_spi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to spi"
+        },
+        {
+          "name": "m_i2c",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to i2c"
+        },
+        {
+          "name": "m_i2s",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to i2s"
+        },
+        {
+          "name": "m_dsp",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to dsp"
+        },
+        {
+          "name": "m_dac",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to dac"
+        },
+        {
+          "name": "m_adc",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master to adc"
+        }
+      ],
+      "rtlModule": "photonip_axi_crossbar_flat",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.008799833269922,
+        "y": 1.7560025305945162,
+        "widthMm": 0.39852669849304284,
+        "heightMm": 0.3321055820775357
+      }
+    },
+    {
+      "id": "plic",
+      "name": "Platform interrupt controller",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "RISC-V PLIC-compatible interrupt gateway and priority arbiter.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074135040,
+      "sizeBytes": 4096,
+      "areaMm2": 0.02,
+      "powerMw": 0.8,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "input",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from the PLIC"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_plic",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.3413096804399807,
+        "y": 2.1816387426580817,
+        "widthMm": 0.19553847221876072,
+        "heightMm": 0.1504142093990467
+      }
+    },
+    {
+      "id": "timer",
+      "name": "Machine timer",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "64-bit machine timer with compare interrupt and a 32.768 kHz always-on domain.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074003968,
+      "sizeBytes": 4096,
+      "clock": "rtc",
+      "reset": "rst_aon_n",
+      "areaMm2": 0.02,
+      "powerMw": 0.4,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_timer",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "bounds": {
+        "x": 0.18,
+        "y": 2.5067532731646427,
+        "widthMm": 0.19553847221876072,
+        "heightMm": 0.1504142093990467
+      }
+    },
+    {
+      "id": "watchdog",
+      "name": "Watchdog",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "Windowed watchdog with reset escalation and a locked configuration register.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074069504,
+      "sizeBytes": 4096,
+      "clock": "rtc",
+      "reset": "rst_aon_n",
+      "areaMm2": 0.01,
+      "powerMw": 0.2,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_watchdog",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "bounds": {
+        "x": 0.9466154166562821,
+        "y": 2.5067532731646427,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock and reset",
+      "kind": "clock-reset",
+      "domain": "infra",
+      "description": "PLL, dividers, reset synchronisers and the clock gate controller. Generates sys / io / rtc domains.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074200576,
+      "sizeBytes": 4096,
+      "clock": "aon",
+      "reset": "rst_aon_n",
+      "areaMm2": 0.03,
+      "powerMw": 2,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "clk_sys",
+          "direction": "output",
+          "kind": "clock",
+          "width": 1,
+          "description": "System clock output"
+        },
+        {
+          "name": "clk_io",
+          "direction": "output",
+          "kind": "clock",
+          "width": 1,
+          "description": "IO clock output"
+        },
+        {
+          "name": "clk_rtc",
+          "direction": "output",
+          "kind": "clock",
+          "width": 1,
+          "description": "Always-on clock output"
+        },
+        {
+          "name": "rst_sys_n",
+          "direction": "output",
+          "kind": "reset",
+          "width": 1,
+          "description": "System reset output"
+        },
+        {
+          "name": "rst_aon_n",
+          "direction": "output",
+          "kind": "reset",
+          "width": 1,
+          "description": "Always-on reset output"
+        }
+      ],
+      "rtlModule": "photonip_clk_rst",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "bounds": {
+        "x": 1.2221770435677541,
+        "y": 2.1816387426580817,
+        "widthMm": 0.220293921306753,
+        "heightMm": 0.20026720118795727
+      }
+    },
+    {
+      "id": "debug",
+      "name": "Debug transport",
+      "kind": "debug",
+      "domain": "infra",
+      "description": "JTAG DTM and RISC-V Debug 0.13 abstract-command bridge.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074266112,
+      "sizeBytes": 4096,
+      "areaMm2": 0.02,
+      "powerMw": 0.6,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "jtag",
+          "direction": "input",
+          "kind": "jtag",
+          "width": 5,
+          "description": "TCK/TMS/TDI/TDO/TRST_N"
+        },
+        {
+          "name": "core_debug",
+          "direction": "master",
+          "kind": "native",
+          "width": 1,
+          "description": "Abstract-command bridge to the core"
+        }
+      ],
+      "rtlModule": "photonip_debug",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.101440446893855,
+        "y": 2.1816387426580817,
+        "widthMm": 0.17986923354612536,
+        "heightMm": 0.16351748504193214
+      }
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "8-bit GPIO with per-pin direction, pull and interrupt configuration.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074331648,
+      "sizeBytes": 4096,
+      "clock": "io",
+      "areaMm2": 0.03,
+      "powerMw": 1,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "gpio",
+          "direction": "bidirectional",
+          "kind": "gpio",
+          "width": 8,
+          "description": "GPIO[7:0]"
+        }
+      ],
+      "rtlModule": "photonip_gpio",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5024709648745072,
+        "y": 2.1816387426580817,
+        "widthMm": 0.2394847410096739,
+        "heightMm": 0.184219031545903
+      }
+    },
+    {
+      "id": "uart",
+      "name": "UART",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "16550-compatible UART with fractional baud divider and RX/TX FIFOs.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074397184,
+      "sizeBytes": 4096,
+      "clock": "io",
+      "areaMm2": 0.02,
+      "powerMw": 0.8,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "uart",
+          "direction": "bidirectional",
+          "kind": "serial",
+          "width": 2,
+          "description": "UART TX/RX"
+        }
+      ],
+      "rtlModule": "photonip_uart",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.4355384722187607,
+        "y": 2.5067532731646427,
+        "widthMm": 0.19553847221876072,
+        "heightMm": 0.1504142093990467
+      }
+    },
+    {
+      "id": "spi",
+      "name": "SPI",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Quad-mode SPI master/slave with DMA handshake and chip-select decode.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074462720,
+      "sizeBytes": 4096,
+      "clock": "io",
+      "areaMm2": 0.03,
+      "powerMw": 1,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "spi",
+          "direction": "bidirectional",
+          "kind": "serial",
+          "width": 4,
+          "description": "SCK/MOSI/MISO/CS_N"
+        }
+      ],
+      "rtlModule": "photonip_spi",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.801955705884181,
+        "y": 2.1816387426580817,
+        "widthMm": 0.2394847410096739,
+        "heightMm": 0.184219031545903
+      }
+    },
+    {
+      "id": "i2c",
+      "name": "I2C",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "I2C controller with clock stretching, 7/10-bit addressing and bus recovery.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074528256,
+      "sizeBytes": 4096,
+      "clock": "io",
+      "areaMm2": 0.02,
+      "powerMw": 0.6,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "i2c",
+          "direction": "bidirectional",
+          "kind": "serial",
+          "width": 2,
+          "description": "SCL/SDA"
+        }
+      ],
+      "rtlModule": "photonip_i2c",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.6910769444375213,
+        "y": 2.5067532731646427,
+        "widthMm": 0.19553847221876072,
+        "heightMm": 0.1504142093990467
+      }
+    },
+    {
+      "id": "i2s",
+      "name": "I2S digital audio interface",
+      "kind": "audio",
+      "domain": "audio",
+      "description": "I2S/LJFS slave interface with a 32-bit frame slot carrying 16-bit samples, configurable left/right justification, a stereo frame counter and DMA-ready buffer registers.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074593792,
+      "sizeBytes": 4096,
+      "clock": "io",
+      "areaMm2": 0.04,
+      "powerMw": 1.6,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "i2s_rx",
+          "direction": "input",
+          "kind": "i2s",
+          "width": 16,
+          "description": "I2S slave receive: BCLK, LRCK and a 16-bit sample data lane"
+        },
+        {
+          "name": "i2s_tx",
+          "direction": "output",
+          "kind": "i2s",
+          "width": 16,
+          "description": "I2S slave transmit: BCLK, LRCK and a 16-bit sample data lane"
+        }
+      ],
+      "rtlModule": "photonip_aud16_i2s",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.90780353403317,
+        "y": 2.1816387426580817,
+        "widthMm": 0.25437350953458415,
+        "heightMm": 0.23124864503144013
+      }
+    },
+    {
+      "id": "dsp",
+      "name": "16-bit fixed-point audio DSP",
+      "kind": "audio",
+      "domain": "audio",
+      "description": "Native 16-bit fixed-point signal engine: a 4-stage biquad filter bank, a stereo mixer and a 24-bit accumulator headroom for the filter's intermediate products.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074659328,
+      "sizeBytes": 4096,
+      "clock": "sys",
+      "areaMm2": 0.12,
+      "powerMw": 5.5,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "sample_in",
+          "direction": "input",
+          "kind": "i2s",
+          "width": 16,
+          "description": "16-bit stereo sample bus from the I2S receive path"
+        },
+        {
+          "name": "sample_out",
+          "direction": "output",
+          "kind": "i2s",
+          "width": 16,
+          "description": "16-bit stereo sample bus to the sigma-delta DAC"
+        }
+      ],
+      "rtlModule": "photonip_aud16_aud_dsp",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5466,
+        "y": 1.2954681282186016,
+        "widthMm": 0.440587842613506,
+        "heightMm": 0.40053440237591453
+      }
+    },
+    {
+      "id": "dac",
+      "name": "Stereo 16-bit sigma-delta DAC",
+      "kind": "audio",
+      "domain": "audio",
+      "description": "Second-order 1-bit sigma-delta modulator per channel with a 64-times oversampled decimator, producing a differential analog output pair per channel.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074724864,
+      "sizeBytes": 4096,
+      "clock": "sys",
+      "areaMm2": 0.1,
+      "powerMw": 7.2,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "sample_in",
+          "direction": "input",
+          "kind": "i2s",
+          "width": 16,
+          "description": "16-bit stereo sample bus from the DSP engine"
+        },
+        {
+          "name": "dac_out",
+          "direction": "output",
+          "kind": "audio-analog",
+          "width": 2,
+          "description": "Stereo line/headphone output: OUT_P and OUT_N per channel"
+        }
+      ],
+      "rtlModule": "photonip_aud16_sd_dac",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5466,
+        "y": 1.7560025305945162,
+        "widthMm": 0.40219983326992187,
+        "heightMm": 0.36563621206356534
+      }
+    },
+    {
+      "id": "adc",
+      "name": "Stereo 16-bit sigma-delta ADC",
+      "kind": "audio",
+      "domain": "audio",
+      "description": "Second-order 1-bit sigma-delta modulator per channel with a 64-times oversampled decimator, accepting a differential analog input pair per channel.",
+      "bus": "axi4-lite",
+      "baseAddress": 1074790400,
+      "sizeBytes": 4096,
+      "clock": "sys",
+      "areaMm2": 0.11,
+      "powerMw": 7.8,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        },
+        {
+          "name": "adc_in",
+          "direction": "input",
+          "kind": "audio-analog",
+          "width": 2,
+          "description": "Stereo microphone/line input: IN_P and IN_N per channel"
+        },
+        {
+          "name": "sample_out",
+          "direction": "output",
+          "kind": "i2s",
+          "width": 16,
+          "description": "16-bit stereo sample bus to the DSP engine"
+        }
+      ],
+      "rtlModule": "photonip_aud16_sd_adc",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.047187842613506,
+        "y": 1.2954681282186016,
+        "widthMm": 0.42183074386605374,
+        "heightMm": 0.38348249442368515
+      }
+    }
+  ],
+  "memoryMap": [
+    {
+      "id": "rom.mmio",
+      "blockId": "rom",
+      "base": 0,
+      "size": 32768,
+      "permissions": "ro",
+      "description": "Mask ROM containing the reset vector, secure-boot header and the inference runtime loader."
+    },
+    {
+      "id": "sram.mmio",
+      "blockId": "sram",
+      "base": 536870912,
+      "size": 65536,
+      "permissions": "rw",
+      "description": "Single-port SRAM macro for weights, activations, stacks and the inference runtime."
+    },
+    {
+      "id": "npu.mmio",
+      "blockId": "npu",
+      "base": 1073741824,
+      "size": 65536,
+      "permissions": "rw",
+      "description": "Dense INT8 GEMM array with 16 MACs, 0 KiB local tile buffer, AXI4-Lite control and a dedicated SRAM tile port."
+    },
+    {
+      "id": "pqc.mmio",
+      "blockId": "pqc",
+      "base": 1073807360,
+      "size": 16384,
+      "permissions": "rw",
+      "description": "Lattice NTT engine for  with a TRNG interface and key-isolation registers."
+    },
+    {
+      "id": "link.mmio",
+      "blockId": "link",
+      "base": 1073872896,
+      "size": 16384,
+      "permissions": "rw",
+      "description": "Packet framer, FEC and authenticated telemetry engine for high-reliability, low-bandwidth links."
+    },
+    {
+      "id": "timer.mmio",
+      "blockId": "timer",
+      "base": 1074003968,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "64-bit machine timer with compare interrupt and a 32.768 kHz always-on domain."
+    },
+    {
+      "id": "watchdog.mmio",
+      "blockId": "watchdog",
+      "base": 1074069504,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Windowed watchdog with reset escalation and a locked configuration register."
+    },
+    {
+      "id": "plic.mmio",
+      "blockId": "plic",
+      "base": 1074135040,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "RISC-V PLIC-compatible interrupt gateway and priority arbiter."
+    },
+    {
+      "id": "clock.mmio",
+      "blockId": "clock",
+      "base": 1074200576,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "PLL, dividers, reset synchronisers and the clock gate controller. Generates sys / io / rtc domains."
+    },
+    {
+      "id": "debug.mmio",
+      "blockId": "debug",
+      "base": 1074266112,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "JTAG DTM and RISC-V Debug 0.13 abstract-command bridge."
+    },
+    {
+      "id": "gpio.mmio",
+      "blockId": "gpio",
+      "base": 1074331648,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "8-bit GPIO with per-pin direction, pull and interrupt configuration."
+    },
+    {
+      "id": "uart.mmio",
+      "blockId": "uart",
+      "base": 1074397184,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "16550-compatible UART with fractional baud divider and RX/TX FIFOs."
+    },
+    {
+      "id": "spi.mmio",
+      "blockId": "spi",
+      "base": 1074462720,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Quad-mode SPI master/slave with DMA handshake and chip-select decode."
+    },
+    {
+      "id": "i2c.mmio",
+      "blockId": "i2c",
+      "base": 1074528256,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "I2C controller with clock stretching, 7/10-bit addressing and bus recovery."
+    },
+    {
+      "id": "i2s.mmio",
+      "blockId": "i2s",
+      "base": 1074593792,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "I2S/LJFS slave interface with a 32-bit frame slot carrying 16-bit samples, configurable left/right justification, a stereo frame counter and DMA-ready buffer registers."
+    },
+    {
+      "id": "dsp.mmio",
+      "blockId": "dsp",
+      "base": 1074659328,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Native 16-bit fixed-point signal engine: a 4-stage biquad filter bank, a stereo mixer and a 24-bit accumulator headroom for the filter's intermediate products."
+    },
+    {
+      "id": "dac.mmio",
+      "blockId": "dac",
+      "base": 1074724864,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Second-order 1-bit sigma-delta modulator per channel with a 64-times oversampled decimator, producing a differential analog output pair per channel."
+    },
+    {
+      "id": "adc.mmio",
+      "blockId": "adc",
+      "base": 1074790400,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Second-order 1-bit sigma-delta modulator per channel with a 64-times oversampled decimator, accepting a differential analog input pair per channel."
+    }
+  ],
+  "wires": [
+    {
+      "id": "w000",
+      "from": {
+        "block": "cpu",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_cpu"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.7891356250363328,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 2.010599403776388,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 2.010599403776388,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        }
+      ],
+      "description": "CPU instruction/data master"
+    },
+    {
+      "id": "w001",
+      "from": {
+        "block": "npu",
+        "port": "mem"
+      },
+      "to": {
+        "block": "sram",
+        "port": "mem_b"
+      },
+      "kind": "native",
+      "width": 32,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.7294819383711777,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 1.2477595086159734,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 1.2477595086159734,
+          "y": 0.4351984390729678
+        },
+        {
+          "x": 1.766037078860769,
+          "y": 0.4351984390729678
+        }
+      ],
+      "description": "NPU tile-buffer port to SRAM port B"
+    },
+    {
+      "id": "w002",
+      "from": {
+        "block": "interconnect",
+        "port": "m_sram"
+      },
+      "to": {
+        "block": "sram",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9990501306886062,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9990501306886062,
+          "y": 0.4351984390729678
+        },
+        {
+          "x": 1.766037078860769,
+          "y": 0.4351984390729678
+        }
+      ],
+      "description": "AXI4-Lite to sram"
+    },
+    {
+      "id": "w003",
+      "from": {
+        "block": "interconnect",
+        "port": "m_rom"
+      },
+      "to": {
+        "block": "rom",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.298821676935518,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.298821676935518,
+          "y": 2.314196007911362
+        },
+        {
+          "x": 0.3655801713545927,
+          "y": 2.314196007911362
+        }
+      ],
+      "description": "AXI4-Lite to rom"
+    },
+    {
+      "id": "w004",
+      "from": {
+        "block": "interconnect",
+        "port": "m_npu"
+      },
+      "to": {
+        "block": "npu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.4807725604438104,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.4807725604438104,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 0.7294819383711777,
+          "y": 2.299960338320074
+        }
+      ],
+      "description": "AXI4-Lite to npu"
+    },
+    {
+      "id": "w005",
+      "from": {
+        "block": "interconnect",
+        "port": "m_pqc"
+      },
+      "to": {
+        "block": "pqc",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2736705952785847,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2736705952785847,
+          "y": 0.4252762275628982
+        },
+        {
+          "x": 2.315278008040726,
+          "y": 0.4252762275628982
+        }
+      ],
+      "description": "AXI4-Lite to pqc"
+    },
+    {
+      "id": "w006",
+      "from": {
+        "block": "interconnect",
+        "port": "m_link"
+      },
+      "to": {
+        "block": "link",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2808395314132657,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2808395314132657,
+          "y": 0.9667101783617739
+        },
+        {
+          "x": 2.329615880310088,
+          "y": 0.9667101783617739
+        }
+      ],
+      "description": "AXI4-Lite to link"
+    },
+    {
+      "id": "w007",
+      "from": {
+        "block": "interconnect",
+        "port": "m_timer"
+      },
+      "to": {
+        "block": "timer",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.2549162093129118,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.2549162093129118,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "AXI4-Lite to timer"
+    },
+    {
+      "id": "w008",
+      "from": {
+        "block": "interconnect",
+        "port": "m_watchdog"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.6239059445085484,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.6239059445085484,
+          "y": 2.5599327268910823
+        },
+        {
+          "x": 1.0157487065006536,
+          "y": 2.5599327268910823
+        }
+      ],
+      "description": "AXI4-Lite to watchdog"
+    },
+    {
+      "id": "w009",
+      "from": {
+        "block": "interconnect",
+        "port": "m_plic"
+      },
+      "to": {
+        "block": "plic",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.3355710495329025,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.3355710495329025,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "AXI4-Lite to plic"
+    },
+    {
+      "id": "w010",
+      "from": {
+        "block": "interconnect",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "clock",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.782193593368787,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.782193593368787,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        }
+      ],
+      "description": "AXI4-Lite to clock"
+    },
+    {
+      "id": "w011",
+      "from": {
+        "block": "interconnect",
+        "port": "m_debug"
+      },
+      "to": {
+        "block": "debug",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.211719123091681,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.211719123091681,
+          "y": 2.263397485179048
+        },
+        {
+          "x": 2.191375063666918,
+          "y": 2.263397485179048
+        }
+      ],
+      "description": "AXI4-Lite to debug"
+    },
+    {
+      "id": "w012",
+      "from": {
+        "block": "interconnect",
+        "port": "m_gpio"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9271382589478938,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9271382589478938,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.6222133353793442,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "AXI4-Lite to gpio"
+    },
+    {
+      "id": "w013",
+      "from": {
+        "block": "interconnect",
+        "port": "m_uart"
+      },
+      "to": {
+        "block": "uart",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.3826854454222923,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.3826854454222923,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.533307708328141,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "AXI4-Lite to uart"
+    },
+    {
+      "id": "w014",
+      "from": {
+        "block": "interconnect",
+        "port": "m_spi"
+      },
+      "to": {
+        "block": "spi",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.076880629452731,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.076880629452731,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.9216980763890181,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "AXI4-Lite to spi"
+    },
+    {
+      "id": "w015",
+      "from": {
+        "block": "interconnect",
+        "port": "m_i2c"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.5104546815316726,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.5104546815316726,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.7888461805469017,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "AXI4-Lite to i2c"
+    },
+    {
+      "id": "w016",
+      "from": {
+        "block": "interconnect",
+        "port": "m_i2s"
+      },
+      "to": {
+        "block": "i2s",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.6335267356584526,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.6335267356584526,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        }
+      ],
+      "description": "AXI4-Lite to i2s"
+    },
+    {
+      "id": "w017",
+      "from": {
+        "block": "interconnect",
+        "port": "m_dsp"
+      },
+      "to": {
+        "block": "dsp",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.999478551911598,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.999478551911598,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        }
+      ],
+      "description": "AXI4-Lite to dsp"
+    },
+    {
+      "id": "w018",
+      "from": {
+        "block": "interconnect",
+        "port": "m_dac"
+      },
+      "to": {
+        "block": "dac",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9898815495757023,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 1.9898815495757023,
+          "y": 1.9388206366262988
+        },
+        {
+          "x": 1.747699916634961,
+          "y": 1.9388206366262988
+        }
+      ],
+      "description": "AXI4-Lite to dac"
+    },
+    {
+      "id": "w019",
+      "from": {
+        "block": "interconnect",
+        "port": "m_adc"
+      },
+      "to": {
+        "block": "adc",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2450831985314883,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2450831985314883,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.258103214546533,
+          "y": 1.487209375430444
+        }
+      ],
+      "description": "AXI4-Lite to adc"
+    },
+    {
+      "id": "w020",
+      "from": {
+        "block": "i2s",
+        "port": "i2s_rx"
+      },
+      "to": {
+        "block": "dsp",
+        "port": "sample_in"
+      },
+      "kind": "i2s",
+      "width": 16,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.4009421050536075,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.4009421050536075,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        }
+      ],
+      "description": "I2S receive to the DSP engine"
+    },
+    {
+      "id": "w021",
+      "from": {
+        "block": "dsp",
+        "port": "sample_out"
+      },
+      "to": {
+        "block": "dac",
+        "port": "sample_in"
+      },
+      "kind": "i2s",
+      "width": 16,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.757296918970857,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.757296918970857,
+          "y": 1.9388206366262988
+        },
+        {
+          "x": 1.747699916634961,
+          "y": 1.9388206366262988
+        }
+      ],
+      "description": "DSP engine to the sigma-delta DAC"
+    },
+    {
+      "id": "w022",
+      "from": {
+        "block": "adc",
+        "port": "sample_out"
+      },
+      "to": {
+        "block": "dsp",
+        "port": "sample_in"
+      },
+      "kind": "i2s",
+      "width": 16,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.258103214546533,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.012498567926643,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.012498567926643,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        }
+      ],
+      "description": "Sigma-delta ADC to the DSP engine"
+    },
+    {
+      "id": "w023",
+      "from": {
+        "block": "dsp",
+        "port": "sample_out"
+      },
+      "to": {
+        "block": "i2s",
+        "port": "i2s_tx"
+      },
+      "kind": "i2s",
+      "width": 16,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.4009421050536075,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.4009421050536075,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        }
+      ],
+      "description": "DSP engine to the I2S transmit"
+    },
+    {
+      "id": "w024",
+      "from": {
+        "block": "npu",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.7294819383711777,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 1.5842804274602695,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 1.5842804274602695,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "npu interrupt"
+    },
+    {
+      "id": "w025",
+      "from": {
+        "block": "pqc",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.315278008040726,
+          "y": 0.4252762275628982
+        },
+        {
+          "x": 2.377178462295044,
+          "y": 0.4252762275628982
+        },
+        {
+          "x": 2.377178462295044,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "pqc interrupt"
+    },
+    {
+      "id": "w026",
+      "from": {
+        "block": "link",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.329615880310088,
+          "y": 0.9667101783617739
+        },
+        {
+          "x": 2.3843473984297248,
+          "y": 0.9667101783617739
+        },
+        {
+          "x": 2.3843473984297248,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "link interrupt"
+    },
+    {
+      "id": "w027",
+      "from": {
+        "block": "timer",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.27776923610938037,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.3584240763293707,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.3584240763293707,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "timer interrupt"
+    },
+    {
+      "id": "w028",
+      "from": {
+        "block": "watchdog",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.0157487065006536,
+          "y": 2.5599327268910823
+        },
+        {
+          "x": 1.7274138115250075,
+          "y": 2.5599327268910823
+        },
+        {
+          "x": 1.7274138115250075,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "watchdog interrupt"
+    },
+    {
+      "id": "w029",
+      "from": {
+        "block": "spi",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.9216980763890181,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 2.1803884964691895,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 2.1803884964691895,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "spi interrupt"
+    },
+    {
+      "id": "w030",
+      "from": {
+        "block": "i2c",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.7888461805469017,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.6139625485481315,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.6139625485481315,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "i2c interrupt"
+    },
+    {
+      "id": "w031",
+      "from": {
+        "block": "uart",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.533307708328141,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.486193312438751,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 1.486193312438751,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "uart interrupt"
+    },
+    {
+      "id": "w032",
+      "from": {
+        "block": "i2s",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.7370346026749117,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.7370346026749117,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "i2s interrupt"
+    },
+    {
+      "id": "w033",
+      "from": {
+        "block": "dsp",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 2.102986418928057,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 2.102986418928057,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "dsp interrupt"
+    },
+    {
+      "id": "w034",
+      "from": {
+        "block": "adc",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.258103214546533,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.3485910655479474,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.3485910655479474,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "adc interrupt"
+    },
+    {
+      "id": "w035",
+      "from": {
+        "block": "plic",
+        "port": "irq_out"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.114107270792847,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.114107270792847,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 1.7891356250363328,
+          "y": 0.9929325031822686
+        }
+      ],
+      "description": "PLIC interrupt to the core"
+    },
+    {
+      "id": "w036",
+      "from": {
+        "block": "debug",
+        "port": "core_debug"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "debug"
+      },
+      "kind": "native",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.191375063666918,
+          "y": 2.263397485179048
+        },
+        {
+          "x": 1.9902553443516253,
+          "y": 2.263397485179048
+        },
+        {
+          "x": 1.9902553443516253,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 1.7891356250363328,
+          "y": 0.9929325031822686
+        }
+      ],
+      "description": "Debug abstract-command bridge"
+    },
+    {
+      "id": "w037",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5487298146287318,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5487298146287318,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 1.7891356250363328,
+          "y": 0.9929325031822686
+        }
+      ],
+      "description": "sys clock to cpu"
+    },
+    {
+      "id": "w038",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "npu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.0189029712961541,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.0189029712961541,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 0.7294819383711777,
+          "y": 2.299960338320074
+        }
+      ],
+      "description": "sys clock to npu"
+    },
+    {
+      "id": "w039",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "sram",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5371805415409499,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5371805415409499,
+          "y": 0.4351984390729678
+        },
+        {
+          "x": 1.766037078860769,
+          "y": 0.4351984390729678
+        }
+      ],
+      "description": "sys clock to sram"
+    },
+    {
+      "id": "w040",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "rom",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.8369520877878617,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.8369520877878617,
+          "y": 2.314196007911362
+        },
+        {
+          "x": 0.3655801713545927,
+          "y": 2.314196007911362
+        }
+      ],
+      "description": "sys clock to rom"
+    },
+    {
+      "id": "w041",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "pqc",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8118010061309282,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8118010061309282,
+          "y": 0.4252762275628982
+        },
+        {
+          "x": 2.315278008040726,
+          "y": 0.4252762275628982
+        }
+      ],
+      "description": "sys clock to pqc"
+    },
+    {
+      "id": "w042",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "link",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8189699422656092,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8189699422656092,
+          "y": 0.9667101783617739
+        },
+        {
+          "x": 2.329615880310088,
+          "y": 0.9667101783617739
+        }
+      ],
+      "description": "sys clock to link"
+    },
+    {
+      "id": "w043",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7581935933687869,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7581935933687869,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        }
+      ],
+      "description": "sys clock to interconnect"
+    },
+    {
+      "id": "w044",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "plic",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.873701460385246,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.873701460385246,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "sys clock to plic"
+    },
+    {
+      "id": "w045",
+      "from": {
+        "block": "clock",
+        "port": "clk_rtc"
+      },
+      "to": {
+        "block": "timer",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.7930466201652555,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.7930466201652555,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "rtc clock to timer"
+    },
+    {
+      "id": "w046",
+      "from": {
+        "block": "clock",
+        "port": "clk_rtc"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1620363553608921,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1620363553608921,
+          "y": 2.5599327268910823
+        },
+        {
+          "x": 1.0157487065006536,
+          "y": 2.5599327268910823
+        }
+      ],
+      "description": "rtc clock to watchdog"
+    },
+    {
+      "id": "w047",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "debug",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7498495339440243,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7498495339440243,
+          "y": 2.263397485179048
+        },
+        {
+          "x": 2.191375063666918,
+          "y": 2.263397485179048
+        }
+      ],
+      "description": "sys clock to debug"
+    },
+    {
+      "id": "w048",
+      "from": {
+        "block": "clock",
+        "port": "clk_io"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.4652686698002375,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.4652686698002375,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.6222133353793442,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "io clock to gpio"
+    },
+    {
+      "id": "w049",
+      "from": {
+        "block": "clock",
+        "port": "clk_io"
+      },
+      "to": {
+        "block": "uart",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.9208158562746358,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.9208158562746358,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.533307708328141,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "io clock to uart"
+    },
+    {
+      "id": "w050",
+      "from": {
+        "block": "clock",
+        "port": "clk_io"
+      },
+      "to": {
+        "block": "spi",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.6150110403050744,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.6150110403050744,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.9216980763890181,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "io clock to spi"
+    },
+    {
+      "id": "w051",
+      "from": {
+        "block": "clock",
+        "port": "clk_io"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.048585092384016,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.048585092384016,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.7888461805469017,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "io clock to i2c"
+    },
+    {
+      "id": "w052",
+      "from": {
+        "block": "clock",
+        "port": "clk_io"
+      },
+      "to": {
+        "block": "i2s",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1716571465107963,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1716571465107963,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        }
+      ],
+      "description": "io clock to i2s"
+    },
+    {
+      "id": "w053",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "dsp",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5376089627639418,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5376089627639418,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        }
+      ],
+      "description": "sys clock to dsp"
+    },
+    {
+      "id": "w054",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "dac",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5280119604280458,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5280119604280458,
+          "y": 1.9388206366262988
+        },
+        {
+          "x": 1.747699916634961,
+          "y": 1.9388206366262988
+        }
+      ],
+      "description": "sys clock to dac"
+    },
+    {
+      "id": "w055",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "adc",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7832136093838318,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7832136093838318,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.258103214546533,
+          "y": 1.487209375430444
+        }
+      ],
+      "description": "sys clock to adc"
+    },
+    {
+      "id": "w056",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5487298146287318,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5487298146287318,
+          "y": 0.9929325031822686
+        },
+        {
+          "x": 1.7891356250363328,
+          "y": 0.9929325031822686
+        }
+      ],
+      "description": "reset to cpu"
+    },
+    {
+      "id": "w057",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "npu",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.0189029712961541,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.0189029712961541,
+          "y": 2.299960338320074
+        },
+        {
+          "x": 0.7294819383711777,
+          "y": 2.299960338320074
+        }
+      ],
+      "description": "reset to npu"
+    },
+    {
+      "id": "w058",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "sram",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5371805415409499,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5371805415409499,
+          "y": 0.4351984390729678
+        },
+        {
+          "x": 1.766037078860769,
+          "y": 0.4351984390729678
+        }
+      ],
+      "description": "reset to sram"
+    },
+    {
+      "id": "w059",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "rom",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.8369520877878617,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.8369520877878617,
+          "y": 2.314196007911362
+        },
+        {
+          "x": 0.3655801713545927,
+          "y": 2.314196007911362
+        }
+      ],
+      "description": "reset to rom"
+    },
+    {
+      "id": "w060",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "pqc",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8118010061309282,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8118010061309282,
+          "y": 0.4252762275628982
+        },
+        {
+          "x": 2.315278008040726,
+          "y": 0.4252762275628982
+        }
+      ],
+      "description": "reset to pqc"
+    },
+    {
+      "id": "w061",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "link",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8189699422656092,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.8189699422656092,
+          "y": 0.9667101783617739
+        },
+        {
+          "x": 2.329615880310088,
+          "y": 0.9667101783617739
+        }
+      ],
+      "description": "reset to link"
+    },
+    {
+      "id": "w062",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7581935933687869,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7581935933687869,
+          "y": 1.922055321633284
+        },
+        {
+          "x": 2.2080631825164434,
+          "y": 1.922055321633284
+        }
+      ],
+      "description": "reset to interconnect"
+    },
+    {
+      "id": "w063",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "plic",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.873701460385246,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.873701460385246,
+          "y": 2.256845847357605
+        },
+        {
+          "x": 2.439078916549361,
+          "y": 2.256845847357605
+        }
+      ],
+      "description": "reset to plic"
+    },
+    {
+      "id": "w064",
+      "from": {
+        "block": "clock",
+        "port": "rst_aon_n"
+      },
+      "to": {
+        "block": "timer",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.7930466201652555,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.7930466201652555,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "reset to timer"
+    },
+    {
+      "id": "w065",
+      "from": {
+        "block": "clock",
+        "port": "rst_aon_n"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1620363553608921,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1620363553608921,
+          "y": 2.5599327268910823
+        },
+        {
+          "x": 1.0157487065006536,
+          "y": 2.5599327268910823
+        }
+      ],
+      "description": "reset to watchdog"
+    },
+    {
+      "id": "w066",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "debug",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7498495339440243,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7498495339440243,
+          "y": 2.263397485179048
+        },
+        {
+          "x": 2.191375063666918,
+          "y": 2.263397485179048
+        }
+      ],
+      "description": "reset to debug"
+    },
+    {
+      "id": "w067",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.4652686698002375,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.4652686698002375,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.6222133353793442,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "reset to gpio"
+    },
+    {
+      "id": "w068",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "uart",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.9208158562746358,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 0.9208158562746358,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.533307708328141,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "reset to uart"
+    },
+    {
+      "id": "w069",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "spi",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.6150110403050744,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.6150110403050744,
+          "y": 2.2737482584310333
+        },
+        {
+          "x": 1.9216980763890181,
+          "y": 2.2737482584310333
+        }
+      ],
+      "description": "reset to spi"
+    },
+    {
+      "id": "w070",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.048585092384016,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.048585092384016,
+          "y": 2.581960377864166
+        },
+        {
+          "x": 0.7888461805469017,
+          "y": 2.581960377864166
+        }
+      ],
+      "description": "reset to i2c"
+    },
+    {
+      "id": "w071",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "i2s",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1716571465107963,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.1716571465107963,
+          "y": 2.2972630651738015
+        },
+        {
+          "x": 1.034990288800462,
+          "y": 2.2972630651738015
+        }
+      ],
+      "description": "reset to i2s"
+    },
+    {
+      "id": "w072",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "dsp",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5376089627639418,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5376089627639418,
+          "y": 1.4957353294065587
+        },
+        {
+          "x": 1.766893921306753,
+          "y": 1.4957353294065587
+        }
+      ],
+      "description": "reset to dsp"
+    },
+    {
+      "id": "w073",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "dac",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5280119604280458,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.5280119604280458,
+          "y": 1.9388206366262988
+        },
+        {
+          "x": 1.747699916634961,
+          "y": 1.9388206366262988
+        }
+      ],
+      "description": "reset to dac"
+    },
+    {
+      "id": "w074",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "adc",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.3323240042211306,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7832136093838318,
+          "y": 2.2817723432520602
+        },
+        {
+          "x": 1.7832136093838318,
+          "y": 1.487209375430444
+        },
+        {
+          "x": 2.258103214546533,
+          "y": 1.487209375430444
+        }
+      ],
+      "description": "reset to adc"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "sys",
+      "frequencyMHz": 100,
+      "source": "PLL",
+      "description": "CPU, NPU, SRAM, interconnect and security engines"
+    },
+    {
+      "id": "io",
+      "frequencyMHz": 50,
+      "source": "sys divider",
+      "description": "UART, SPI, I2C and GPIO"
+    },
+    {
+      "id": "rtc",
+      "frequencyMHz": 0.032768,
+      "source": "32.768 kHz crystal",
+      "description": "Timer, watchdog and always-on control"
+    },
+    {
+      "id": "aon",
+      "frequencyMHz": 0.032768,
+      "source": "32.768 kHz crystal",
+      "description": "Clock/reset controller and retention"
+    }
+  ],
+  "resets": [
+    {
+      "id": "rst_sys_n",
+      "source": "POR + clock/reset",
+      "activeLow": true,
+      "description": "System domain reset"
+    },
+    {
+      "id": "rst_io_n",
+      "source": "POR + clock/reset",
+      "activeLow": true,
+      "description": "IO domain reset"
+    },
+    {
+      "id": "rst_aon_n",
+      "source": "POR",
+      "activeLow": true,
+      "description": "Always-on domain reset"
+    }
+  ],
+  "pads": [
+    {
+      "id": "pad_0",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "north",
+      "index": 0,
+      "x": 0.21090909090909093,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_1",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "east",
+      "index": 1,
+      "x": 2.750000000000001,
+      "y": 0.21090909090909093,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_2",
+      "signal": "vdd_io",
+      "kind": "power",
+      "side": "south",
+      "index": 2,
+      "x": 0.21090909090909093,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_3",
+      "signal": "vss_io",
+      "kind": "ground",
+      "side": "west",
+      "index": 3,
+      "x": 0.09,
+      "y": 0.21090909090909093,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_4",
+      "signal": "vdd_aon",
+      "kind": "power",
+      "side": "north",
+      "index": 4,
+      "x": 0.45272727272727276,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_5",
+      "signal": "vss_aon",
+      "kind": "ground",
+      "side": "east",
+      "index": 5,
+      "x": 2.750000000000001,
+      "y": 0.45272727272727276,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_6",
+      "signal": "clk",
+      "kind": "clock",
+      "side": "south",
+      "index": 6,
+      "x": 0.45272727272727276,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_7",
+      "signal": "rtc_clk",
+      "kind": "clock",
+      "side": "west",
+      "index": 7,
+      "x": 0.09,
+      "y": 0.45272727272727276,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_8",
+      "signal": "rst_n",
+      "kind": "reset",
+      "side": "north",
+      "index": 8,
+      "x": 0.6945454545454546,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_9",
+      "signal": "uart_tx",
+      "kind": "signal",
+      "side": "east",
+      "index": 9,
+      "x": 2.750000000000001,
+      "y": 0.6945454545454546,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "uart"
+    },
+    {
+      "id": "pad_10",
+      "signal": "uart_rx",
+      "kind": "signal",
+      "side": "south",
+      "index": 10,
+      "x": 0.6945454545454546,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "uart"
+    },
+    {
+      "id": "pad_11",
+      "signal": "spi_sck",
+      "kind": "signal",
+      "side": "west",
+      "index": 11,
+      "x": 0.09,
+      "y": 0.6945454545454546,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_12",
+      "signal": "spi_mosi",
+      "kind": "signal",
+      "side": "north",
+      "index": 12,
+      "x": 0.9363636363636365,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_13",
+      "signal": "spi_miso",
+      "kind": "signal",
+      "side": "east",
+      "index": 13,
+      "x": 2.750000000000001,
+      "y": 0.9363636363636365,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_14",
+      "signal": "spi_cs_n",
+      "kind": "signal",
+      "side": "south",
+      "index": 14,
+      "x": 0.9363636363636365,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_15",
+      "signal": "i2c_scl",
+      "kind": "signal",
+      "side": "west",
+      "index": 15,
+      "x": 0.09,
+      "y": 0.9363636363636365,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2c"
+    },
+    {
+      "id": "pad_16",
+      "signal": "i2c_sda",
+      "kind": "signal",
+      "side": "north",
+      "index": 16,
+      "x": 1.1781818181818187,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2c"
+    },
+    {
+      "id": "pad_17",
+      "signal": "gpio_0",
+      "kind": "signal",
+      "side": "east",
+      "index": 17,
+      "x": 2.750000000000001,
+      "y": 1.1781818181818187,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_18",
+      "signal": "gpio_1",
+      "kind": "signal",
+      "side": "south",
+      "index": 18,
+      "x": 1.1781818181818187,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_19",
+      "signal": "gpio_2",
+      "kind": "signal",
+      "side": "west",
+      "index": 19,
+      "x": 0.09,
+      "y": 1.1781818181818187,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_20",
+      "signal": "gpio_3",
+      "kind": "signal",
+      "side": "north",
+      "index": 20,
+      "x": 1.4200000000000004,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_21",
+      "signal": "gpio_4",
+      "kind": "signal",
+      "side": "east",
+      "index": 21,
+      "x": 2.750000000000001,
+      "y": 1.4200000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_22",
+      "signal": "gpio_5",
+      "kind": "signal",
+      "side": "south",
+      "index": 22,
+      "x": 1.4200000000000004,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_23",
+      "signal": "gpio_6",
+      "kind": "signal",
+      "side": "west",
+      "index": 23,
+      "x": 0.09,
+      "y": 1.4200000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_24",
+      "signal": "gpio_7",
+      "kind": "signal",
+      "side": "north",
+      "index": 24,
+      "x": 1.6618181818181823,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_25",
+      "signal": "jtag_tck",
+      "kind": "signal",
+      "side": "east",
+      "index": 25,
+      "x": 2.750000000000001,
+      "y": 1.6618181818181823,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_26",
+      "signal": "jtag_tms",
+      "kind": "signal",
+      "side": "south",
+      "index": 26,
+      "x": 1.6618181818181823,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_27",
+      "signal": "jtag_tdi",
+      "kind": "signal",
+      "side": "west",
+      "index": 27,
+      "x": 0.09,
+      "y": 1.6618181818181823,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_28",
+      "signal": "jtag_tdo",
+      "kind": "signal",
+      "side": "north",
+      "index": 28,
+      "x": 1.903636363636364,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_29",
+      "signal": "jtag_trst_n",
+      "kind": "signal",
+      "side": "east",
+      "index": 29,
+      "x": 2.750000000000001,
+      "y": 1.903636363636364,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_30",
+      "signal": "link_tx_p",
+      "kind": "analog",
+      "side": "south",
+      "index": 30,
+      "x": 1.903636363636364,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_31",
+      "signal": "link_tx_n",
+      "kind": "analog",
+      "side": "west",
+      "index": 31,
+      "x": 0.09,
+      "y": 1.903636363636364,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_32",
+      "signal": "link_rx_p",
+      "kind": "analog",
+      "side": "north",
+      "index": 32,
+      "x": 2.1454545454545455,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_33",
+      "signal": "link_rx_n",
+      "kind": "analog",
+      "side": "east",
+      "index": 33,
+      "x": 2.750000000000001,
+      "y": 2.1454545454545455,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_34",
+      "signal": "i2s_bclk",
+      "kind": "signal",
+      "side": "south",
+      "index": 34,
+      "x": 2.1454545454545455,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2s"
+    },
+    {
+      "id": "pad_35",
+      "signal": "i2s_lrck",
+      "kind": "signal",
+      "side": "west",
+      "index": 35,
+      "x": 0.09,
+      "y": 2.1454545454545455,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2s"
+    },
+    {
+      "id": "pad_36",
+      "signal": "i2s_din",
+      "kind": "signal",
+      "side": "north",
+      "index": 36,
+      "x": 2.3872727272727277,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2s"
+    },
+    {
+      "id": "pad_37",
+      "signal": "i2s_dout",
+      "kind": "signal",
+      "side": "east",
+      "index": 37,
+      "x": 2.750000000000001,
+      "y": 2.3872727272727277,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2s"
+    },
+    {
+      "id": "pad_38",
+      "signal": "dac_out_p",
+      "kind": "analog",
+      "side": "south",
+      "index": 38,
+      "x": 2.3872727272727277,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "dac"
+    },
+    {
+      "id": "pad_39",
+      "signal": "dac_out_n",
+      "kind": "analog",
+      "side": "west",
+      "index": 39,
+      "x": 0.09,
+      "y": 2.3872727272727277,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "dac"
+    },
+    {
+      "id": "pad_40",
+      "signal": "adc_in_p",
+      "kind": "analog",
+      "side": "north",
+      "index": 40,
+      "x": 2.62909090909091,
+      "y": 2.750000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "adc"
+    },
+    {
+      "id": "pad_41",
+      "signal": "adc_in_n",
+      "kind": "analog",
+      "side": "east",
+      "index": 41,
+      "x": 2.750000000000001,
+      "y": 2.62909090909091,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "adc"
+    }
+  ],
+  "floorplan": {
+    "die": {
+      "x": 0,
+      "y": 0,
+      "widthMm": 2.8400000000000007,
+      "heightMm": 2.8400000000000007
+    },
+    "core": {
+      "x": 0.18,
+      "y": 0.18,
+      "widthMm": 2.480000000000001,
+      "heightMm": 2.480000000000001
+    },
+    "padRingMm": 0.18,
+    "utilization": 0.35554972755393277,
+    "powerGrid": [
+      {
+        "layer": "topMetal1",
+        "direction": "horizontal",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 8
+      },
+      {
+        "layer": "topMetal2",
+        "direction": "vertical",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 8
+      }
+    ],
+    "sealRingMm": 0.01
+  },
+  "estimates": {
+    "blockAreaMm2": 1.5184000000000004,
+    "dieAreaMm2": 8.065600000000003,
+    "coreUtilization": 0.35554972755393277,
+    "powerMw": {
+      "dynamic": 106.96,
+      "leakage": 3.036800000000001,
+      "total": 109.9968
+    },
+    "clockMHz": 100,
+    "peakGops": 3.2,
+    "peakGopsPerW": 29.09175539652063,
+    "energyPjPerMac": 68.74799999999999,
+    "basis": "Architectural estimate: block areas from the declared macro/IP assumptions, dynamic power from activity-scaled block budgets, leakage at 2 mW/mm² (1.2 V, 25 °C, 130 nm). Not characterised, not extracted, not signoff."
+  },
+  "benchPlan": {
+    "name": "INT8 GEMM + ReLU inference kernel",
+    "workload": "16×16×16 matrix multiplication with ReLU activation, four seeds",
+    "vectors": 4,
+    "matrix": {
+      "m": 16,
+      "n": 16,
+      "k": 16
+    },
+    "dtype": "int8",
+    "program": "bench/program.hex",
+    "vectorsFile": "bench/vectors.json"
+  },
+  "shapes": [
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 2838,
+      "y1": 4
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2836,
+      "x1": 2838,
+      "y1": 2838
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 4,
+      "y1": 2838
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2836,
+      "y0": 2,
+      "x1": 2838,
+      "y1": 2838
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 2830,
+      "y1": 20
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 2820,
+      "x1": 2830,
+      "y1": 2830
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 20,
+      "y1": 2830
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 2820,
+      "y0": 10,
+      "x1": 2830,
+      "y1": 2830
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1546.6000000000001,
+      "y0": 750.395,
+      "x1": 2031.67,
+      "y1": 1235.47
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "cpu",
+      "x": 1789.135,
+      "y": 992.9350000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 611.16,
+      "y0": 2181.64,
+      "x1": 847.8050000000001,
+      "y1": 2418.28
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "npu",
+      "x": 729.48,
+      "y": 2299.96
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 1546.6000000000001,
+      "y0": 180,
+      "x1": 1985.4750000000001,
+      "y1": 690.395
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "sram",
+      "x": 1766.035,
+      "y": 435.2
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 2181.64,
+      "x1": 551.16,
+      "y1": 2446.755
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rom",
+      "x": 365.58,
+      "y": 2314.195
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2045.4750000000001,
+      "y0": 180,
+      "x1": 2585.08,
+      "y1": 670.5500000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "pqc",
+      "x": 2315.28,
+      "y": 425.27500000000003
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2091.67,
+      "y0": 750.395,
+      "x1": 2567.56,
+      "y1": 1183.025
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link",
+      "x": 2329.6150000000002,
+      "y": 966.71
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2008.8,
+      "y0": 1756.005,
+      "x1": 2407.3250000000003,
+      "y1": 2088.11
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "interconnect",
+      "x": 2208.065,
+      "y": 1922.055
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2341.31,
+      "y0": 2181.64,
+      "x1": 2536.85,
+      "y1": 2332.055
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "plic",
+      "x": 2439.08,
+      "y": 2256.8450000000003
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 2506.755,
+      "x1": 375.54,
+      "y1": 2657.165
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "timer",
+      "x": 277.77,
+      "y": 2581.96
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 946.615,
+      "y0": 2506.755,
+      "x1": 1084.88,
+      "y1": 2613.11
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "watchdog",
+      "x": 1015.75,
+      "y": 2559.935
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1222.175,
+      "y0": 2181.64,
+      "x1": 1442.47,
+      "y1": 2381.905
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clock",
+      "x": 1332.325,
+      "y": 2281.77
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2101.44,
+      "y0": 2181.64,
+      "x1": 2281.31,
+      "y1": 2345.155
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "debug",
+      "x": 2191.375,
+      "y": 2263.395
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1502.47,
+      "y0": 2181.64,
+      "x1": 1741.955,
+      "y1": 2365.86
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 1622.2150000000001,
+      "y": 2273.75
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 435.54,
+      "y0": 2506.755,
+      "x1": 631.075,
+      "y1": 2657.165
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart",
+      "x": 533.3100000000001,
+      "y": 2581.96
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1801.955,
+      "y0": 2181.64,
+      "x1": 2041.44,
+      "y1": 2365.86
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi",
+      "x": 1921.7,
+      "y": 2273.75
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 691.075,
+      "y0": 2506.755,
+      "x1": 886.615,
+      "y1": 2657.165
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c",
+      "x": 788.845,
+      "y": 2581.96
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 907.8050000000001,
+      "y0": 2181.64,
+      "x1": 1162.175,
+      "y1": 2412.885
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2s",
+      "x": 1034.99,
+      "y": 2297.265
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1546.6000000000001,
+      "y0": 1295.47,
+      "x1": 1987.19,
+      "y1": 1696.005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "dsp",
+      "x": 1766.895,
+      "y": 1495.7350000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1546.6000000000001,
+      "y0": 1756.005,
+      "x1": 1948.8,
+      "y1": 2121.64
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "dac",
+      "x": 1747.7,
+      "y": 1938.82
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2047.19,
+      "y0": 1295.47,
+      "x1": 2469.02,
+      "y1": 1678.95
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "adc",
+      "x": 2258.105,
+      "y": 1487.21
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 330,
+      "x1": 2660,
+      "y1": 334
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 630,
+      "x1": 2660,
+      "y1": 634
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 930,
+      "x1": 2660,
+      "y1": 934
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 1230,
+      "x1": 2660,
+      "y1": 1234
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 1530,
+      "x1": 2660,
+      "y1": 1534
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 1830,
+      "x1": 2660,
+      "y1": 1834
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 2130,
+      "x1": 2660,
+      "y1": 2134
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 2430,
+      "x1": 2660,
+      "y1": 2434
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 330,
+      "y0": 180,
+      "x1": 334,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 630,
+      "y0": 180,
+      "x1": 634,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 930,
+      "y0": 180,
+      "x1": 934,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1230,
+      "y0": 180,
+      "x1": 1234,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1530,
+      "y0": 180,
+      "x1": 1534,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1830,
+      "y0": 180,
+      "x1": 1834,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2130,
+      "y0": 180,
+      "x1": 2134,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2430,
+      "y0": 180,
+      "x1": 2434,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 180,
+      "x1": 2660,
+      "y1": 190
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 2650,
+      "x1": 2660,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 180,
+      "x1": 190,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 2650,
+      "y0": 180,
+      "x1": 2660,
+      "y1": 2660
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 30,
+        "datatype": 0
+      },
+      "x0": 200,
+      "y0": 725.6,
+      "x1": 2640,
+      "y1": 726.2
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 67,
+        "datatype": 0
+      },
+      "x0": 200,
+      "y0": 2114.4,
+      "x1": 2640,
+      "y1": 2115
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 50,
+        "datatype": 0
+      },
+      "x0": 1420,
+      "y0": 200,
+      "x1": 1420.6000000000001,
+      "y1": 2640
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 170.91,
+      "y0": 2710,
+      "x1": 250.91,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 170.91,
+      "y0": 2710,
+      "x1": 250.91,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 210.91,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 170.91,
+      "x1": 2790,
+      "y1": 250.91
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 170.91,
+      "x1": 2790,
+      "y1": 250.91
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2750,
+      "y": 210.91
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 170.91,
+      "y0": 50,
+      "x1": 250.91,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 170.91,
+      "y0": 50,
+      "x1": 250.91,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_io",
+      "x": 210.91,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 170.91,
+      "x1": 130,
+      "y1": 250.91
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 170.91,
+      "x1": 130,
+      "y1": 250.91
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_io",
+      "x": 90,
+      "y": 210.91
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 412.725,
+      "y0": 2710,
+      "x1": 492.725,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 412.725,
+      "y0": 2710,
+      "x1": 492.725,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_aon",
+      "x": 452.725,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 412.725,
+      "x1": 2790,
+      "y1": 492.725
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 412.725,
+      "x1": 2790,
+      "y1": 492.725
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_aon",
+      "x": 2750,
+      "y": 452.725
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 412.725,
+      "y0": 50,
+      "x1": 492.725,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 412.725,
+      "y0": 50,
+      "x1": 492.725,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clk",
+      "x": 452.725,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 412.725,
+      "x1": 130,
+      "y1": 492.725
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 412.725,
+      "x1": 130,
+      "y1": 492.725
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rtc_clk",
+      "x": 90,
+      "y": 452.725
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 654.545,
+      "y0": 2710,
+      "x1": 734.545,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 654.545,
+      "y0": 2710,
+      "x1": 734.545,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rst_n",
+      "x": 694.545,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 654.545,
+      "x1": 2790,
+      "y1": 734.545
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 654.545,
+      "x1": 2790,
+      "y1": 734.545
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart_tx",
+      "x": 2750,
+      "y": 694.545
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 654.545,
+      "y0": 50,
+      "x1": 734.545,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 654.545,
+      "y0": 50,
+      "x1": 734.545,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart_rx",
+      "x": 694.545,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 654.545,
+      "x1": 130,
+      "y1": 734.545
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 654.545,
+      "x1": 130,
+      "y1": 734.545
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_sck",
+      "x": 90,
+      "y": 694.545
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 896.365,
+      "y0": 2710,
+      "x1": 976.365,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 896.365,
+      "y0": 2710,
+      "x1": 976.365,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_mosi",
+      "x": 936.365,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 896.365,
+      "x1": 2790,
+      "y1": 976.365
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 896.365,
+      "x1": 2790,
+      "y1": 976.365
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_miso",
+      "x": 2750,
+      "y": 936.365
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 896.365,
+      "y0": 50,
+      "x1": 976.365,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 896.365,
+      "y0": 50,
+      "x1": 976.365,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_cs_n",
+      "x": 936.365,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 896.365,
+      "x1": 130,
+      "y1": 976.365
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 896.365,
+      "x1": 130,
+      "y1": 976.365
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c_scl",
+      "x": 90,
+      "y": 936.365
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1138.18,
+      "y0": 2710,
+      "x1": 1218.18,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1138.18,
+      "y0": 2710,
+      "x1": 1218.18,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c_sda",
+      "x": 1178.18,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 1138.18,
+      "x1": 2790,
+      "y1": 1218.18
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 1138.18,
+      "x1": 2790,
+      "y1": 1218.18
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_0",
+      "x": 2750,
+      "y": 1178.18
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1138.18,
+      "y0": 50,
+      "x1": 1218.18,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1138.18,
+      "y0": 50,
+      "x1": 1218.18,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_1",
+      "x": 1178.18,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 1138.18,
+      "x1": 130,
+      "y1": 1218.18
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 1138.18,
+      "x1": 130,
+      "y1": 1218.18
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_2",
+      "x": 90,
+      "y": 1178.18
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1380,
+      "y0": 2710,
+      "x1": 1460,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1380,
+      "y0": 2710,
+      "x1": 1460,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_3",
+      "x": 1420,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 1380,
+      "x1": 2790,
+      "y1": 1460
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 1380,
+      "x1": 2790,
+      "y1": 1460
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_4",
+      "x": 2750,
+      "y": 1420
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1380,
+      "y0": 50,
+      "x1": 1460,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1380,
+      "y0": 50,
+      "x1": 1460,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_5",
+      "x": 1420,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 1380,
+      "x1": 130,
+      "y1": 1460
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 1380,
+      "x1": 130,
+      "y1": 1460
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_6",
+      "x": 90,
+      "y": 1420
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1621.82,
+      "y0": 2710,
+      "x1": 1701.82,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1621.82,
+      "y0": 2710,
+      "x1": 1701.82,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_7",
+      "x": 1661.82,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 1621.82,
+      "x1": 2790,
+      "y1": 1701.82
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 1621.82,
+      "x1": 2790,
+      "y1": 1701.82
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tck",
+      "x": 2750,
+      "y": 1661.82
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1621.82,
+      "y0": 50,
+      "x1": 1701.82,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1621.82,
+      "y0": 50,
+      "x1": 1701.82,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tms",
+      "x": 1661.82,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 1621.82,
+      "x1": 130,
+      "y1": 1701.82
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 1621.82,
+      "x1": 130,
+      "y1": 1701.82
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tdi",
+      "x": 90,
+      "y": 1661.82
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1863.635,
+      "y0": 2710,
+      "x1": 1943.635,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1863.635,
+      "y0": 2710,
+      "x1": 1943.635,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tdo",
+      "x": 1903.635,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 1863.635,
+      "x1": 2790,
+      "y1": 1943.635
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 1863.635,
+      "x1": 2790,
+      "y1": 1943.635
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_trst_n",
+      "x": 2750,
+      "y": 1903.635
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1863.635,
+      "y0": 50,
+      "x1": 1943.635,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1863.635,
+      "y0": 50,
+      "x1": 1943.635,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_tx_p",
+      "x": 1903.635,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 1863.635,
+      "x1": 130,
+      "y1": 1943.635
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 1863.635,
+      "x1": 130,
+      "y1": 1943.635
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_tx_n",
+      "x": 90,
+      "y": 1903.635
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2105.455,
+      "y0": 2710,
+      "x1": 2185.455,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2105.455,
+      "y0": 2710,
+      "x1": 2185.455,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_rx_p",
+      "x": 2145.455,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 2105.455,
+      "x1": 2790,
+      "y1": 2185.455
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 2105.455,
+      "x1": 2790,
+      "y1": 2185.455
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_rx_n",
+      "x": 2750,
+      "y": 2145.455
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2105.455,
+      "y0": 50,
+      "x1": 2185.455,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2105.455,
+      "y0": 50,
+      "x1": 2185.455,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2s_bclk",
+      "x": 2145.455,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 2105.455,
+      "x1": 130,
+      "y1": 2185.455
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 2105.455,
+      "x1": 130,
+      "y1": 2185.455
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2s_lrck",
+      "x": 90,
+      "y": 2145.455
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2347.275,
+      "y0": 2710,
+      "x1": 2427.275,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2347.275,
+      "y0": 2710,
+      "x1": 2427.275,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2s_din",
+      "x": 2387.275,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 2347.275,
+      "x1": 2790,
+      "y1": 2427.275
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 2347.275,
+      "x1": 2790,
+      "y1": 2427.275
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2s_dout",
+      "x": 2750,
+      "y": 2387.275
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2347.275,
+      "y0": 50,
+      "x1": 2427.275,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2347.275,
+      "y0": 50,
+      "x1": 2427.275,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "dac_out_p",
+      "x": 2387.275,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 2347.275,
+      "x1": 130,
+      "y1": 2427.275
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 2347.275,
+      "x1": 130,
+      "y1": 2427.275
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "dac_out_n",
+      "x": 90,
+      "y": 2387.275
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2589.09,
+      "y0": 2710,
+      "x1": 2669.09,
+      "y1": 2790
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2589.09,
+      "y0": 2710,
+      "x1": 2669.09,
+      "y1": 2790
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "adc_in_p",
+      "x": 2629.09,
+      "y": 2750
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2710,
+      "y0": 2589.09,
+      "x1": 2790,
+      "y1": 2669.09
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2710,
+      "y0": 2589.09,
+      "x1": 2790,
+      "y1": 2669.09
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "adc_in_n",
+      "x": 2750,
+      "y": 2629.09
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "PHOTONIP / AUD16 REFERENCE",
+      "x": 20,
+      "y": 2820
+    }
+  ],
+  "notes": [
+    "This is an interoperable reference device, not a Granit product replica.",
+    "The CPU is a wrapper around a core-agnostic RV32IMC AXI4-Lite master; the core itself is an external IP choice.",
+    "The GDS is a floorplan with block footprints, pads, power grid and bus spines. It is not placed-and-routed.",
+    "Block areas and powers are architectural estimates; see estimates.basis."
+  ]
+}
