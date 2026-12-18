@@ -48,6 +48,33 @@ not evidence that this design was taped out.
 
 ## 2 · The chip
 
+### The die, as pictures
+
+<p align="center">
+  <img src="docs/images/floorplan.png" width="49%" alt="PRYZM AUD16 floorplan: block footprints, pad ring and power grid, 2836 × 2836 µm" />
+  <img src="docs/images/routed-die.png" width="49%" alt="The legacy routed AUD16 die as the metal stack, 4000 × 4190 µm" />
+</p>
+
+<p align="center">
+  <img src="docs/images/routed-core.png" width="49%" alt="The legacy routed core: the wires, coloured by the metal layer they are on, in a 500 × 500 µm window" />
+</p>
+
+**Every picture is rendered from an artefact in this repository**, and every
+number in a caption is read out of the artefact it was drawn from — so a
+picture of this die cannot carry another die's numbers. The provenance of
+each shot is in `docs/images/shots.json`: the source file, its SHA-256, the
+renderer's parameters and the caption lines as drawn.
+
+**The right-hand picture is the LEGACY routed die.** It was synthesised from
+an earlier flat top that used register-file stubs in place of nine
+peripherals, so it implements **11 of the 20** declared blocks. It is a
+picture of a *layout*, not of this design's implementation, and its caption
+says so on the picture itself. The left-hand picture is the floorplan
+**this** design produces — the block map, the pad ring and the power grid of
+the 20 real modules.
+
+### The properties
+
 | Property | Value | Source in this repository | Tier |
 |---|---|---|---|
 | Device id | `photonip.aud16` | `spec/device.json` → `id` | measured |
@@ -240,6 +267,7 @@ aud-release/
 ├── Makefile                  pdk rtl-sim bench synth pnr signoff decks all verify
 ├── .github/workflows/ci.yml  the checks that need no foundry container
 ├── docs/                     ARCHITECTURE, DATASHEET, PROGRAMMING, REPRODUCE, SIGNOFF-STATUS, WHAT-THIS-IS-NOT
+│   └── images/               the die shots, and the provenance sidecar that records them
 ├── rtl/                      the readable reference SoC
 │   ├── picorv32.v            PicoRV32 — ISC, its licence file beside it
 │   ├── PICORV32-LICENSE

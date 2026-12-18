@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "photonip.aud16-die-shots/v1",
+  "capturedAt": "2026-12-18T22:50:03.504Z",
+  "renderer": "packages/photonip/src/viewer/gds-render.ts + gds-index.ts",
+  "rasteriser": "sharp (SVG/raster → PNG), the monorepo's own dependency",
+  "shots": [
+    {
+      "file": "routed-die.png",
+      "title": "PRIZM AUD16 · routed die",
+      "source": "/home/node/.jaisiu/workspace/jaisiu/runs/geehy-motor-portfolio/aud16/harden/gds/top_routed.gds",
+      "sourceSha256": "b3b852929efa8b730cc5a87728c44fdc550d397ca4fa93ef1b92d8831bdf21aa",
+      "sourceBytes": 132474992,
+      "boundsUm": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 4000,
+        "y1": 4190
+      },
+      "shapes": 794042,
+      "cell": "photonip_aud16_hardened_routed",
+      "layers": {
+        "metal1": 55774,
+        "metal2": 540924,
+        "metal3": 177981,
+        "metal4": 17903,
+        "63/0": 1,
+        "metal5": 1403,
+        "topMetal1": 51,
+        "topMetal2": 5
+      },
+      "caption": [
+        "PRIZM AUD16 · LEGACY routed die · IHP SG13G2",
+        "4000 × 4190 µm · 794,042 shapes aggregated · top cell photonip_aud16_hardened_routed",
+        "the routed die on this host was synthesised from the LEGACY flat top, which instantiated 11 of the 20 declared blocks with a real module and used 9 photonip_axi_regfile_flat stubs in place of the rest (12 distinct module types in all); the design this tree publishes (the fresh run's flat top) instantiates 20 distinct real modules for 20 declared blocks, with 0 stubs. The die is published as a LAYOUT, not as this design's implementation."
+      ],
+      "pngSha256": "0f31bbff1e68207e1aa5e69f13e26089400e28b7ca212d1c41c951a841df536d",
+      "pngBytes": 507240
+    },
+    {
+      "file": "floorplan.png",
+      "title": "PRIZM AUD16 · floorplan",
+      "source": "/home/node/.jaisiu/workspace/jaisiu/runs/aud16-release/gds/photonip_aud16.gds",
+      "sourceSha256": "f56bd066aeb26224ac38b530d2cd6c53289df6e427244856f91f89318ffe6f5c",
+      "sourceBytes": 11546,
+      "boundsUm": {
+        "x0": 2,
+        "y0": 2,
+        "x1": 2838,
+        "y1": 2838
+      },
+      "shapes": 135,
+      "cell": "photonip_aud16",
+      "layers": {
+        "metal1": 22,
+        "passiv": 4,
+        "metal2": 2,
+        "topMetal1": 12,
+        "topMetal2": 50,
+        "metal3": 1,
+        "metal5": 1,
+        "metal4": 1,
+        "topMetal2Pin": 42
+      },
+      "caption": [
+        "PRIZM AUD16 · floorplan · 2836 × 2836 µm",
+        "135 shapes · top cell photonip_aud16 · 42 pads · 20 blocks",
+        "The design this release publishes: block footprints, pad ring and power grid. Not placed-and-routed."
+      ],
+      "pngSha256": "aac87b54edf945361e82447dba6432389a64ea484cfbb158900c9e93c829d8ed",
+      "pngBytes": 96488
+    },
+    {
+      "file": "routed-core.png",
+      "title": "PRIZM AUD16 · routed core",
+      "source": "/home/node/.jaisiu/workspace/jaisiu/runs/geehy-motor-portfolio/aud16/harden/pnr/top_detail.def",
+      "sourceSha256": "4bd9661daf73b92c21fe0f660f1eb1fbd4c1e268d81240500f23a85719d2be3b",
+      "sourceBytes": 139028088,
+      "boundsUm": {
+        "x0": 1400,
+        "y0": 3200,
+        "x1": 1900,
+        "y1": 3700
+      },
+      "shapes": 7714,
+      "cell": "photonip_aud16_flat",
+      "layers": {
+        "Metal2": 6271,
+        "Metal3": 1302,
+        "Metal1": 93,
+        "Metal4": 46,
+        "Metal5": 2
+      },
+      "caption": [
+        "PRIZM AUD16 · LEGACY routed core · IHP SG13G2",
+        "7,714 routed segments in a 500 × 500 µm window · Metal2 6,271 · Metal3 1,302 · Metal1 93 · Metal4 46 · Metal5 2",
+        "The wires, coloured by the metal layer they are on, drawn from the routed DEF of the LEGACY die."
+      ],
+      "pngSha256": "7ad7a121109c0e9a9f107ded07849c8742ba5adf059d316b33609c09f1cca7c5",
+      "pngBytes": 322123
+    }
+  ],
+  "note": "Every number in every caption is read out of the artefact that was rendered. The routed die is the LEGACY die: see MANIFEST.json's routedDie block and gds/README.md."
+}

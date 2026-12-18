@@ -31,7 +31,10 @@ What it checks, in order:
 11. the "WHAT THIS IS NOT" list is present in all three places it must be,
     and the excluded-claim sentences are verbatim;
 12. the licence files are present and PicoRV32 is named as ISC;
-13. no credential-shaped material is in the tree.
+13. no credential-shaped material is in the tree;
+14. the die shots are shipped, every published picture is named by the
+    sidecar, every shot's digest recomputes, and the routed shots say they
+    are the LEGACY die.
 
 Exit codes: 0 all checks pass, 1 a check failed, 2 environment error.
 """
@@ -468,6 +471,85 @@ def check_numbers(root: Path, report: Report) -> None:
         )
 
 
+def check_shots(root: Path, report: Report) -> None:
+    """Check 14: the die shots, and the provenance of each.
+
+    A picture is a **claim** about what the layout contains, so the shot
+    sidecar is checked against the tree the same way every other claim is:
+
+    - every shot the sidecar names is present, and its PNG digest recomputes;
+    - every PNG in ``docs/images/`` is named by the sidecar, so a picture
+      cannot be published without provenance;
+    - each shot names a source file, and that source's digest is recorded;
+    - the routed shots say they are the LEGACY die — a picture of a layout
+      must not read as a picture of the design this release publishes.
+    """
+    sidecar_path = root / "docs/images/shots.json"
+    if not sidecar_path.is_file():
+        report.fail("the die shots are shipped", "docs/images/shots.json", "the sidecar is absent")
+        return
+    sidecar = json.loads(sidecar_path.read_text())
+    shots = sidecar.get("shots", [])
+    if not shots:
+        report.fail("the die shots are shipped", "docs/images/shots.json", "the sidecar names no shot")
+        return
+
+    named: set[str] = set()
+    for shot in shots:
+        file_name = shot.get("file", "")
+        named.add(file_name)
+        png_path = root / "docs/images" / file_name
+        if not png_path.is_file():
+            report.fail(f"the shot {file_name} is shipped", "docs/images/", "the file is absent")
+            continue
+        digest = sha256_file(png_path)
+        if digest != shot.get("pngSha256"):
+            report.fail(
+                f"the shot {file_name} matches its recorded digest",
+                "docs/images/shots.json",
+                f"{digest[:16]} != {str(shot.get('pngSha256'))[:16]}",
+            )
+        else:
+            report.ok(f"the shot {file_name} matches its recorded digest", "docs/images/shots.json")
+
+        if not shot.get("source") or not shot.get("sourceSha256"):
+            report.fail(
+                f"the shot {file_name} names its source",
+                "docs/images/shots.json",
+                "the source or its digest is absent",
+            )
+        else:
+            report.ok(f"the shot {file_name} names its source", "docs/images/shots.json")
+
+    on_disk = {
+        p.name
+        for p in (root / "docs/images").iterdir()
+        if p.is_file() and p.suffix.lower() == ".png"
+    }
+    unlisted = sorted(on_disk - named)
+    if unlisted:
+        report.fail("every published picture is named by the sidecar", "docs/images/", f"{len(unlisted)} unlisted: {unlisted[:3]}")
+    else:
+        report.ok("every published picture is named by the sidecar", "docs/images/")
+
+    # The routed shots must say what they are. A picture of the legacy layout
+    # that reads as a picture of this design's die is the exact failure the
+    # release contract exists to prevent.
+    for shot in shots:
+        file_name = shot.get("file", "")
+        if not file_name.startswith("routed"):
+            continue
+        caption = " ".join(shot.get("caption", []))
+        if "LEGACY" in caption:
+            report.ok(f"the shot {file_name} says it is the legacy die", "docs/images/shots.json")
+        else:
+            report.fail(
+                f"the shot {file_name} says it is the legacy die",
+                "docs/images/shots.json",
+                "the caption does not name the legacy die",
+            )
+
+
 def check_exclusions(root: Path, report: Report) -> None:
     """Checks 11–13: the exclusion list, the licences, the credentials."""
     readme = (root / "README.md").read_text()
@@ -547,6 +629,7 @@ def main() -> int:
     check_manifest(root, report)
     check_gates(root, report)
     check_numbers(root, report)
+    check_shots(root, report)
     check_exclusions(root, report)
 
     report.print()

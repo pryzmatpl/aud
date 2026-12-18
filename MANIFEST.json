@@ -97,6 +97,34 @@
       "role": "the datasheet, with every number's tier"
     },
     {
+      "path": "docs/images/floorplan.png",
+      "bytes": 96488,
+      "sha256": "aac87b54edf945361e82447dba6432389a64ea484cfbb158900c9e93c829d8ed",
+      "origin": "/home/node/.jaisiu/workspace/jaisiu/runs/aud16-release/gds/photonip_aud16.gds",
+      "role": "the floorplan this design produces: block map, pad ring and power grid"
+    },
+    {
+      "path": "docs/images/routed-core.png",
+      "bytes": 322123,
+      "sha256": "7ad7a121109c0e9a9f107ded07849c8742ba5adf059d316b33609c09f1cca7c5",
+      "origin": "/home/node/.jaisiu/workspace/jaisiu/runs/geehy-motor-portfolio/aud16/harden/pnr/top_detail.def",
+      "role": "the LEGACY routed core: the wires, coloured by the metal layer they are on"
+    },
+    {
+      "path": "docs/images/routed-die.png",
+      "bytes": 507240,
+      "sha256": "0f31bbff1e68207e1aa5e69f13e26089400e28b7ca212d1c41c951a841df536d",
+      "origin": "/home/node/.jaisiu/workspace/jaisiu/runs/geehy-motor-portfolio/aud16/harden/gds/top_routed.gds",
+      "role": "the LEGACY routed die as the metal stack — a layout, not this design's die (the caption says so)"
+    },
+    {
+      "path": "docs/images/shots.json",
+      "bytes": 4049,
+      "sha256": "39d4f526e4a89e43032a4af0271c38a162486f81a93a1d4122921c484104d8fb",
+      "origin": "packages/photonip/src/release/aud16-die-shots.ts",
+      "role": "the shot provenance: source file, digest, renderer parameters and every caption"
+    },
+    {
       "path": "docs/PROGRAMMING.md",
       "bytes": 7461,
       "sha256": "bb73e7cce1a26ff5f3cf3f30d4b1dc835d5f8219a7f089f5645154b37d2b665e",
@@ -546,8 +574,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17893,
-      "sha256": "201d657e0336869c2557770e87dcade3092de2f47f68f6a563e72c5c85914968",
+      "bytes": 19341,
+      "sha256": "7813db5bd78ac7de531d3068262f65e4f2f326753ca1c7d9cdb451be58c5c731",
       "origin": "packages/photonip/templates/aud16-release/README.md",
       "role": "what the chip is, the honest gate table, and the boundaries"
     },
@@ -980,8 +1008,8 @@
     },
     {
       "path": "scripts/aud16-release-verify.py",
-      "bytes": 24115,
-      "sha256": "edd48369f21c5cdbaa393c2c8808e854394417bf9f142a98f887c29b30141d72",
+      "bytes": 27706,
+      "sha256": "0397ad2d27f86df7e8c0bb09891cba764ef3d0536737da8500bda05eaecc67ba",
       "origin": "packages/photonip/scripts/aud16-release-verify.py",
       "role": "the verifier: re-derives every published claim from the shipped evidence"
     },
