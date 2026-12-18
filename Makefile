@@ -92,18 +92,18 @@ bench:
 	@command -v iverilog >/dev/null 2>&1 || { \
 	  echo "make bench: iverilog is not installed (Icarus Verilog)."; \
 	  echo "  the reference command is:"; \
-	  echo "  iverilog -g2012 -o tb rtl/photonip_aud16_axi_if.sv rtl/photonip_aud16_axi_memory.sv \\"; \
+	  echo "  iverilog -g2012 -o tb.vvp rtl/photonip_aud16_axi_if.sv rtl/photonip_aud16_axi_memory.sv \\"; \
 	  echo "    rtl/photonip_aud16_npu_flat.sv rtl/photonip_aud16_npu.sv tb/tb_photonip_aud16.sv"; \
-	  echo "  vvp tb"; \
+	  echo "  vvp tb.vvp"; \
 	  exit 2; \
 	}
-	iverilog -g2012 -o tb \
+	iverilog -g2012 -o tb.vvp \
 	  rtl/photonip_aud16_axi_if.sv \
 	  rtl/photonip_aud16_axi_memory.sv \
 	  rtl/photonip_aud16_npu_flat.sv \
 	  rtl/photonip_aud16_npu.sv \
 	  tb/tb_photonip_aud16.sv
-	vvp tb
+	vvp tb.vvp
 
 # ── synth ──────────────────────────────────────────────────────────────────
 
@@ -187,5 +187,5 @@ all: synth pnr signoff decks
 # ── clean ──────────────────────────────────────────────────────────────────
 
 clean:
-	rm -f sim.vvp tb
+	rm -f sim.vvp tb.vvp
 	rm -rf harden/netlist harden/pnr harden/gds harden/reports
